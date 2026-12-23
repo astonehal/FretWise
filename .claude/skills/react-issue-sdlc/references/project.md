@@ -1,0 +1,58 @@
+# Project profile: FretWise
+
+A guitar improvisation practice app: play along to backing tracks with an interactive fretboard,
+record takes, and later get fit and "catchiness" feedback.
+
+- Repo: `astonehal/FretWise` (**public**). Default branch: `main`.
+- High-level requirements: `docs/requirements-overview.md`.
+- Issues carry a `phase-<0..6>` label, an area label, a milestone and their own acceptance
+  criteria checklist. The issue's checklist is the starting contract.
+- "Phase" is overloaded. Say **milestone N** for the product roadmap (the issue labels) and
+  **phase N** for the SDLC phases of this skill.
+
+## Decisions
+
+| Decision | Value | Source |
+|---|---|---|
+| Platform | Local web app, React + Vite + Web Audio API | issue #1, overview section 2 |
+| Persistence | Local only; no sync, no server | overview (recommended) |
+| Scoring scope | Monophonic single-note lines | overview (recommended) |
+| Language | TypeScript, strict | skill default, confirm at issue #1's Phase 1 gate |
+| Tests | Vitest + React Testing Library; Playwright (Chromium) | skill default, confirm at issue #1 |
+| Target browser | Current desktop Chrome/Edge | skill default, confirm at issue #1 |
+
+Record a changed or newly made decision here, with its date and issue, in the same commit.
+
+## Layout
+
+```
+src/components/   React views and controls
+src/lib/          Pure logic (theory engine, parsers, analysis); no React, no DOM
+src/data/         Schemas, loaders, storage
+src/audio/        Web Audio graph, recorder, worklets
+e2e/              Playwright specs
+spikes/           Throwaway research code; never imported by src/
+```
+
+## Commands (npm scripts that issue #1 must create)
+
+| Script | Purpose |
+|---|---|
+| `dev` | Vite dev server |
+| `lint` | ESLint |
+| `typecheck` | `tsc --noEmit` over app and tests |
+| `test` | Vitest, single run (not watch mode) |
+| `build` | Production build |
+| `test:e2e` | Playwright; its config starts the server itself |
+
+`bash .claude/skills/react-issue-sdlc/scripts/verify.sh` runs all five checks.
+
+## Out of scope (unless the user says otherwise)
+
+Polyphonic pitch tracking, live scoring while playing, mobile app, cloud sync, automatic chord
+detection from audio.
+
+## Public-repo rule
+
+Never commit backing tracks, recorded takes or other audio that is not ours to publish. Test
+audio is generated (tones, clicks) or has a licence recorded beside it.
