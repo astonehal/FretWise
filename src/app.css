@@ -189,24 +189,3 @@ main {
 .button:hover {
   background: var(--accent-strong);
 }
-
-.fretboard {
-  display: block;
-  width: 100%;
-  border-top: 1px solid var(--border);
-  background: linear-gradient(180deg, #2b1d17, #1f1511);
-}
-
-.fret {
-  stroke: #6f6660;
-  stroke-width: 3;
-}
-
-.string {
-  stroke: #8d8278;
-}
-
-.note {
-  fill: var(--accent);
-  filter: drop-shadow(0 0 6px rgb(242 169 59 / 70%));
-}

@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import { Fretboard } from './Fretboard';
 
 export function ViewPanel({
   title,
@@ -17,7 +16,6 @@ export function ViewPanel({
         <h2>{title}</h2>
         {children}
       </div>
-      <Fretboard />
     </section>
   );
 }

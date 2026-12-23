@@ -164,8 +164,9 @@ Then say whether the links and the current-page marking are easy to read.
 > "This is far too basic a look.  It needs far better styling"
 
 - Dark theme with an amber accent, system fonts only, plain CSS in `src/app.css`. No new dependency.
-- New decorative components: `src/components/icons.tsx` (inline SVG icons and brand mark), `Fretboard.tsx` and `ViewPanel.tsx` (used by all four views). All SVG is `aria-hidden`, so headings and link names are unchanged.
+- New decorative components: `src/components/icons.tsx` (inline SVG icons and brand mark) and `ViewPanel.tsx` (used by all four views). All SVG is `aria-hidden`, so headings and link names are unchanged.
 - **Current link:** a filled pill with heavier text replaces the bold-and-underline rule above.
+- A decorative fretboard under each panel was tried and removed at the user's request (2026-12-23: "Good but remove the fretboard at the bottom of each tab").
 - The not-found link is styled as a button. In T2, `Link` must accept a `className` so it keeps that style, and must render the icon inside nav links.
 
 | ID | Task | Type | Depends on | Files | ACs |
