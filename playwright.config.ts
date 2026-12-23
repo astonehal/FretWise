@@ -13,6 +13,9 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium-dev',
+      // One at a time: a dev-server page load is about 22 connections against 3 for the built app,
+      // and Windows now and then refuses one (ERR_ADDRESS_IN_USE). See docs/2/testing.md.
+      workers: 1,
       use: { ...devices['Desktop Chrome'], channel: 'chromium', baseURL: devUrl },
     },
     {
