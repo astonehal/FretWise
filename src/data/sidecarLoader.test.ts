@@ -88,6 +88,36 @@ describe('unreadable and unparseable files', () => {
     });
   });
 
+  it('issue 3 AC8: does not reject when the list of files throws', async () => {
+    const files: Iterable<SidecarFile> = {
+      [Symbol.iterator]: () => {
+        throw new Error('the folder is gone');
+      },
+    };
+
+    await expect(loadSidecar('slow-blues.mp3', files)).resolves.toStrictEqual({
+      ok: false,
+      kind: 'unreadable-file',
+      fileName: 'slow-blues.json',
+      message: 'slow-blues.json: the file could not be read (Error: the folder is gone)',
+    });
+  });
+
+  it('issue 3 AC8: does not reject when text() gives no text', async () => {
+    const file: SidecarFile = {
+      name: 'slow-blues.json',
+      size: 10,
+      text: () => Promise.resolve(undefined as unknown as string),
+    };
+
+    const result = load(file);
+
+    await expect(result).resolves.toMatchObject({ ok: false, kind: 'unreadable-file' });
+    expect((await failureOf(file)).message).toContain(
+      'slow-blues.json: the file could not be read (TypeError: ',
+    );
+  });
+
   it('issue 3 AC8: does not read a file over the size limit', async () => {
     const text = vi.fn(() => Promise.resolve(JSON.stringify(valid)));
     const sized = (size: number) => ({ name: 'slow-blues.json', size, text });
