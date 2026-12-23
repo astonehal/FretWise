@@ -159,4 +159,4 @@ In the project folder run `npm run dev`. Open a new, empty browser tab in Chrome
 
 Then say whether the links and the current-page marking are easy to read.
 
-## Status: DRAFT
+## Status: APPROVED
