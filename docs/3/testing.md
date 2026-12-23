@@ -27,7 +27,7 @@ The new specs ran three times (`--repeat-each=3`): 36 passed, 36 skipped (the bu
 
 **A UTF-16 sidecar with a byte-order mark loads successfully in Chromium.** The design's edge-case table says a non-UTF-8 file normally ends as `invalid-json`, and `docs/sidecar-format.md` says to save as UTF-8. Chromium's `Blob.text()` decodes UTF-16 when a mark is present (reproduced); Node does not, so the unit tests cannot see it. No acceptance criterion covers it, and no committed test asserts this case. UTF-16 without a mark is rejected as expected.
 
-Decision: open.
+Decision (user, 2026-12-23): accept and document. `docs/sidecar-format.md` and the design (amendment) are corrected.
 
 ## Human verification
 
@@ -51,4 +51,4 @@ RESULT step=test:e2e exit=0  (114 passed, 12 skipped)
 RESULT commit=f0ad9d9 dirty=0
 ```
 
-## Status: DRAFT
+## Status: APPROVED

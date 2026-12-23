@@ -19,7 +19,7 @@ the last extension. The name must match exactly, including upper and lower case.
 
 `song.mp3` and `song.wav` in one folder both use `song.json`.
 
-Save the file as UTF-8, with or without a byte-order mark.
+Save the file as UTF-8, with or without a byte-order mark. UTF-16 with a byte-order mark also loads in Chromium, but UTF-8 is the supported form; UTF-16 without a mark is rejected.
 
 ## Fields
 

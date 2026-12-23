@@ -209,4 +209,8 @@ tasks:
       README, and record the approved ajv and schema draft decisions with date and issue.
 ```
 
+## Amendment (2026-12-23)
+
+The "Not UTF-8" edge case above was wrong for files with a byte-order mark: Chromium's `Blob.text()` decodes UTF-16 LE and BE when one is present, so such a sidecar loads with its values intact. The user chose to accept and document this. UTF-16 without a mark still ends as `invalid-json`. No code or task changes.
+
 ## Status: APPROVED
