@@ -7,9 +7,17 @@ const builtUrl = 'http://127.0.0.1:4174';
 export default defineConfig({
   testDir: 'e2e',
   forbidOnly: !!process.env.CI,
+  // channel 'chromium' is the full browser: the default headless shell never requests the favicon,
+  // so it would miss that console error, which Chrome and Edge show.
   projects: [
-    { name: 'chromium-dev', use: { ...devices['Desktop Chrome'], baseURL: devUrl } },
-    { name: 'chromium-built', use: { ...devices['Desktop Chrome'], baseURL: builtUrl } },
+    {
+      name: 'chromium-dev',
+      use: { ...devices['Desktop Chrome'], channel: 'chromium', baseURL: devUrl },
+    },
+    {
+      name: 'chromium-built',
+      use: { ...devices['Desktop Chrome'], channel: 'chromium', baseURL: builtUrl },
+    },
   ],
   webServer: [
     {
