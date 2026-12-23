@@ -137,6 +137,23 @@ describe('content errors', () => {
     expect(error.message).not.toContain('x'.repeat(81));
   });
 
+  it('issue 3 AC3: cuts a long string between characters, not inside one', () => {
+    const note = '\u{1F3B8}';
+    const long = `${'x'.repeat(79)}${note}tail`;
+    const [value] = errorsFor({ ...base, tempo: long });
+    const [name] = errorsFor({ ...base, [long]: 1 });
+
+    expect(value.message).toContain(`"${'x'.repeat(79)}${note}..."`);
+    expect(name.field).toBe(`"${'x'.repeat(79)}${note}..."`);
+  });
+
+  it('issue 3 AC3: keeps a string of 80 two-unit characters whole', () => {
+    const notes = '\u{1F3B8}'.repeat(80);
+    const [error] = errorsFor({ ...base, tempo: notes });
+
+    expect(error.message).toContain(`found "${notes}",`);
+  });
+
   it('issue 3 AC3: cuts a long unknown field name', () => {
     const [error] = errorsFor({ ...base, ['y'.repeat(5000)]: 1 });
 

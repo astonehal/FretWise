@@ -99,8 +99,11 @@ export function sidecarNameFor(audioFileName: string): string {
   return `${dot > 0 ? audioFileName.slice(0, dot) : audioFileName}.json`;
 }
 
+/** Counts code points, so a surrogate pair is never split. */
 function cut(text: string): string {
-  return text.length > MAX_SHOWN ? `${text.slice(0, MAX_SHOWN)}...` : text;
+  // A code point is at most two units long, so this is enough to find one too many.
+  const points = Array.from(text.slice(0, 2 * (MAX_SHOWN + 1)));
+  return points.length > MAX_SHOWN ? `${points.slice(0, MAX_SHOWN).join('')}...` : text;
 }
 
 /** Writes characters that would break or disguise a line of a message as \u escapes. */
