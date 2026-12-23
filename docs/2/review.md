@@ -26,11 +26,11 @@ Code and tests clean.
 
 ## Final state
 
-Clean. One cosmetic behaviour is left as is: after a reload followed by Back, the browser draws the focus ring round the view heading even for a mouse user.
+Clean. After trying the fixes, the user reported the ring round the focused heading; it was removed, so the heading takes focus without drawing one.
 
 ## Verification
 
-`verify.sh` on the clean tree at 7ea9803:
+`verify.sh` on the tree committed as 70f7aa9:
 
 ```
 RESULT step=lint exit=0
