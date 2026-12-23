@@ -54,7 +54,7 @@ Result: `--repeat-each=10` gave 980 passed with no port error, and the normal ru
 - T8, on `836f0b0`: "the new logo and the click on the title are working as expected".
 - Phase 3 gate: the user confirmed seeing "OffTab" in the header and browser tab.
 
-The try-outs above predate the code review fixes (`36af1e2` focus, `ee50927` trailing slash), which changed app source. Those two changes are covered by automated tests only.
+The try-outs above predate the code review fixes (`36af1e2` focus, `ee50927` trailing slash), which changed app source. The user tried both afterwards, at the Phase 5 gate: "They work, however, when go to the library is selected by tab and enter the word library in the main body text is surrounded by a yellow rounded edge border until tab is hit again." The ring was then removed, and the user approved with "Looks right, open the PR".
 
 ## Gaps
 

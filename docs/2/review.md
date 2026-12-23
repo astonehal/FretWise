@@ -40,4 +40,4 @@ RESULT step=build exit=0
 RESULT step=test:e2e exit=0   (102 passed)
 ```
 
-## Status: DRAFT
+## Status: APPROVED
