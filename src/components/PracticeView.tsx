@@ -1,8 +1,10 @@
+import { PracticeIcon } from './icons';
+import { ViewPanel } from './ViewPanel';
+
 export function PracticeView() {
   return (
-    <>
-      <h2>Practice</h2>
+    <ViewPanel title="Practice" icon={<PracticeIcon />}>
       <p>Playing along with a track will happen here.</p>
-    </>
+    </ViewPanel>
   );
 }

@@ -55,4 +55,14 @@ Notes:
 3. Should the views have ordinary path addresses (`/library`, `/practice`, `/review`) rather than hash addresses (`/#/library`)? Recommended: yes. Both the dev server and `vite preview` can serve them directly. Any other host added later would need to be configured for this.
 4. Is minimal styling enough for now: a readable nav with a clearly marked current link, and no theme or component library? Recommended: yes. Visual polish belongs to #42.
 
+## Amendment 2026-12-23: designed look
+
+From the user at the early look after T1:
+
+> "This is far too basic a look.  It needs far better styling"
+
+This replaces the accepted recommendation of open question 4 (minimal styling) and narrows the "Visual design" line under Out of scope: the shell gets a designed look now. Still out of scope: a light theme or theme switch, a component library, a narrow-screen layout and the polish pass (#42).
+
+10. (added) Given any of the four views, when it is shown, then it uses one consistent designed style (header with brand mark, navigation, content panel); the current nav link is distinguished by more than colour; a link focused by keyboard has a visible outline; and the page does not scroll sideways at 1024 px wide or more. Whether it looks good enough is judged by the user.
+
 ## Status: APPROVED

@@ -159,4 +159,19 @@ In the project folder run `npm run dev`. Open a new, empty browser tab in Chrome
 
 Then say whether the links and the current-page marking are easy to read.
 
+## Amendment 2026-12-23: designed look (AC10)
+
+> "This is far too basic a look.  It needs far better styling"
+
+- Dark theme with an amber accent, system fonts only, plain CSS in `src/app.css`. No new dependency.
+- New decorative components: `src/components/icons.tsx` (inline SVG icons and brand mark), `Fretboard.tsx` and `ViewPanel.tsx` (used by all four views). All SVG is `aria-hidden`, so headings and link names are unchanged.
+- **Current link:** a filled pill with heavier text replaces the bold-and-underline rule above.
+- The not-found link is styled as a button. In T2, `Link` must accept a `className` so it keeps that style, and must render the icon inside nav links.
+
+| ID | Task | Type | Depends on | Files | ACs |
+|----|------|------|------------|-------|-----|
+| T6 | Restyle the shell | claude-code | T1 | `src/app.css`, `src/components/` | 10 |
+
+T3 also checks AC10's keyboard outline and no sideways scroll at 1024 px. T5 also asks whether the look is good enough.
+
 ## Status: APPROVED
