@@ -1,0 +1,16 @@
+{
+  "$schema": "../src/data/sidecar.schema.json",
+  "version": 1,
+  "title": "Slow blues in A",
+  "key": { "tonic": "A", "mode": "major" },
+  "tempo": 96,
+  "chords": [
+    { "time": 0, "chord": "A7" },
+    { "time": 10, "chord": "D7" },
+    { "time": 15, "chord": "A7" },
+    { "time": 20, "chord": "E7" },
+    { "time": 22.5, "chord": "D7" },
+    { "time": 25, "chord": "A7" },
+    { "time": 27.5, "chord": "E7" }
+  ]
+}
