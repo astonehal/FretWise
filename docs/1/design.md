@@ -146,4 +146,8 @@ tasks:
       Then read the README and say whether anything is missing or unclear.
 ```
 
+## Amendment 2026-12-23 (Phase 4)
+
+Playwright now has two `webServer` entries and two projects: `chromium-dev` (dev server, port 5174) and `chromium-built` (`vite build` + `vite preview`, port 4174, never reused), because the phase 4 rules require testing the built app and AC1 is about `npm run dev`. Both use `channel: 'chromium'`: the default headless shell never requests the favicon, so it missed that console error. No AC changed.
+
 ## Status: APPROVED
