@@ -1,8 +1,8 @@
-# FretWise
+# OffTab
 
 A guitar improvisation practice app: play along to backing tracks with an interactive fretboard,
-record takes, and later get fit and "catchiness" feedback. It is at an early stage: the app
-currently shows a placeholder page.
+record takes, and later get fit and "catchiness" feedback. It is at an early stage: the app has
+Library, Practice and Review views that are still empty.
 
 ## Requirements
 

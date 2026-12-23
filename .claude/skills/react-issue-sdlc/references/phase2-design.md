@@ -82,5 +82,6 @@ committed.
 
 If implementation needs something the design did not allow, add a dated `## Amendment`
 (design and task graph, plus new ACs in `requirements.md` if behaviour changes) and re-run the
-affected gates. A change the user dictated in conversation is recorded the same way, quoting
+affected gates. Add each new task to the yaml block as well as a table:
+`check-phase3-gate.sh` reads only the yaml. A change the user dictated in conversation is recorded the same way, quoting
 their words, without a second question.

@@ -1,6 +1,6 @@
 # Bootstrap: empty repo or unlinked folder
 
-Needed once. A PR needs a base branch, and the FretWise repo started with no commits.
+Needed once. A PR needs a base branch, and the OffTab repo started with no commits.
 
 1. Show the user what the first commit will contain and that the repo is public, then confirm.
    Pushing publishes these files. Contents: `.gitignore`, `.claude/skills/react-issue-sdlc/`,
@@ -28,7 +28,7 @@ playwright-report/
 
    A generated or licensed test fixture is added later by an explicit `!e2e/fixtures/<file>` line.
 3. Folder is not a repo: `git init -b main`, `git remote add origin
-   https://github.com/astonehal/FretWise.git`, `git fetch origin`. If `origin/main` now exists,
+   https://github.com/astonehal/OffTab.git`, `git fetch origin`. If `origin/main` now exists,
    do not commit over it: check it out and stop bootstrapping.
 4. `git add` the listed paths by name, `git commit -m "chore: add SDLC skill and requirements"`,
    `git push -u origin main`.
