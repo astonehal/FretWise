@@ -73,7 +73,8 @@ const appRendered = (page: Page) => expect(brandLink(page)).toBeVisible();
 
 async function tabTo(page: Page, link: Locator) {
   await appRendered(page);
-  // The page has at most four links, so this is enough presses to reach any of them.
+  // The not-found view has the most links, five: the logo, three nav links and "Go to the
+  // Library". So from the top of the page five presses reach any of them.
   for (let press = 0; press < 5; press += 1) {
     await page.keyboard.press('Tab');
     if (await link.evaluate((element) => element === document.activeElement)) break;
