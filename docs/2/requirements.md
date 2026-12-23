@@ -55,4 +55,4 @@ Notes:
 3. Should the views have ordinary path addresses (`/library`, `/practice`, `/review`) rather than hash addresses (`/#/library`)? Recommended: yes. Both the dev server and `vite preview` can serve them directly. Any other host added later would need to be configured for this.
 4. Is minimal styling enough for now: a readable nav with a clearly marked current link, and no theme or component library? Recommended: yes. Visual polish belongs to #42.
 
-## Status: DRAFT
+## Status: APPROVED
