@@ -1,0 +1,105 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OffTab backing track sidecar",
+  "type": "object",
+  "description": "Metadata stored beside a backing track, in a .json file with the same name as the audio file. See docs/sidecar-format.md.",
+  "examples": [{ "key": { "tonic": "A", "mode": "major" }, "tempo": 90 }],
+  "additionalProperties": false,
+  "required": ["key", "tempo"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Path or address of this schema, for editor hints. The app ignores it.",
+      "examples": ["../src/data/sidecar.schema.json"]
+    },
+    "version": {
+      "type": "integer",
+      "const": 1,
+      "description": "Version of the sidecar format. Absent means 1.",
+      "examples": [1]
+    },
+    "title": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Name to show for the track. Must not be blank.",
+      "examples": ["Slow blues in A"]
+    },
+    "key": {
+      "type": "object",
+      "description": "Key of the track.",
+      "examples": [{ "tonic": "Bb", "mode": "minor" }],
+      "additionalProperties": false,
+      "required": ["tonic", "mode"],
+      "properties": {
+        "tonic": {
+          "type": "string",
+          "enum": [
+            "C",
+            "C#",
+            "Db",
+            "D",
+            "D#",
+            "Eb",
+            "E",
+            "F",
+            "F#",
+            "Gb",
+            "G",
+            "G#",
+            "Ab",
+            "A",
+            "A#",
+            "Bb",
+            "B"
+          ],
+          "description": "Root note of the key, in exact case.",
+          "examples": ["A"]
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["major", "minor"],
+          "description": "Major or minor.",
+          "examples": ["major"]
+        }
+      }
+    },
+    "tempo": {
+      "type": "number",
+      "minimum": 20,
+      "maximum": 300,
+      "description": "Tempo of the original recording in quarter-note beats per minute.",
+      "examples": [90, 92.5]
+    },
+    "chords": {
+      "type": "array",
+      "description": "Chord changes in time order. Each chord lasts until the next one.",
+      "examples": [
+        [
+          { "time": 0, "chord": "A7" },
+          { "time": 10.7, "chord": "D7" }
+        ]
+      ],
+      "items": {
+        "type": "object",
+        "description": "One chord change.",
+        "examples": [{ "time": 12.5, "chord": "A7" }],
+        "additionalProperties": false,
+        "required": ["time", "chord"],
+        "properties": {
+          "time": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Seconds from the start of the original audio. Each time must be greater than the one before; only the app checks this.",
+            "examples": [12.5]
+          },
+          "chord": {
+            "type": "string",
+            "pattern": "^[A-G][#b]?(m7b5|maj7|maj9|dim7|dim|aug|sus2|sus4|add9|7b9|7#9|m6|m7|m9|11|13|m|5|6|7|9)?(/[A-G][#b]?)?$",
+            "description": "Root A to G with optional # or b, an optional quality, then an optional / bass note.",
+            "examples": ["A7", "Bbm7", "D7/F#"]
+          }
+        }
+      }
+    }
+  }
+}
