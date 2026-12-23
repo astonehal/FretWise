@@ -209,4 +209,4 @@ tasks:
       README, and record the approved ajv and schema draft decisions with date and issue.
 ```
 
-## Status: DRAFT
+## Status: APPROVED
