@@ -1,14 +1,14 @@
 import { expect, test as base, type Locator, type Page } from '@playwright/test';
 
-// Every test fails on console errors and uncaught page errors.
+// Every test fails on console errors and uncaught page errors, including those in new tabs.
 const test = base.extend<{ failOnErrors: void }>({
   failOnErrors: [
-    async ({ page }, use) => {
+    async ({ context }, use) => {
       const errors: string[] = [];
-      page.on('console', (message) => {
+      context.on('console', (message) => {
         if (message.type() === 'error') errors.push(message.text());
       });
-      page.on('pageerror', (error) => errors.push(error.message));
+      context.on('weberror', (webError) => errors.push(webError.error().message));
       await use();
       expect(errors).toEqual([]);
     },
@@ -44,6 +44,7 @@ const background = (link: Locator) =>
 async function expectView(page: Page, path: string, heading: string, current: string | null) {
   await expect(page).toHaveURL(path);
   await expect(page.getByRole('heading', { level: 2 })).toHaveText(heading);
+  await expect(page.getByRole('heading', { level: 2 })).toBeVisible();
 
   const marked = mainNav(page).locator('[aria-current]');
   await expect(marked).toHaveCount(current ? 1 : 0);
@@ -85,6 +86,11 @@ for (const { path, heading, current } of VIEWS) {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(['OffTab']);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page).toHaveTitle('OffTab');
+
+    // The navigation is above the view's content.
+    const nav = await mainNav(page).boundingBox();
+    const content = await page.getByRole('main').boundingBox();
+    expect(nav!.y + nav!.height).toBeLessThanOrEqual(content!.y);
   });
 
   test(`issue 2 AC2 AC6: ${path} opens directly and survives a reload`, async ({ page }) => {
@@ -240,3 +246,234 @@ for (const path of ['/practice', '/review', '/nope']) {
     }
   });
 }
+
+/** Leaves a value that only survives while the same document is loaded. */
+const mark = (page: Page) => page.evaluate(() => Object.assign(window, { marker: 'kept' }));
+const readMark = (page: Page) => page.evaluate(() => (window as { marker?: string }).marker);
+
+for (const path of ['/nope', '/library/nope']) {
+  test(`issue 2 AC4: every nav link works directly from ${path}`, async ({ page }) => {
+    for (const label of LABELS) {
+      await page.goto(path);
+      await navLink(page, label).click();
+      await expectView(page, `/${label.toLowerCase()}`, label, label);
+    }
+  });
+}
+
+test('issue 2 AC8: links activated with Enter do not reload the page', async ({ page }) => {
+  await page.goto('/nope');
+  await mark(page);
+
+  await tabTo(page, notFoundLink(page));
+  await page.keyboard.press('Enter');
+  await expectView(page, '/library', 'Library', 'Library');
+
+  for (const label of ['Practice', 'Review', 'Library']) {
+    // Reverse tabbing reaches the nav from wherever the last activation left the focus.
+    await navLink(page, label).focus();
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    await expect(navLink(page, label)).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expectView(page, `/${label.toLowerCase()}`, label, label);
+  }
+
+  expect(await readMark(page)).toBe('kept');
+});
+
+const NEW_TAB_CLICKS = [
+  { name: 'Ctrl-click', options: { modifiers: ['Control' as const] } },
+  { name: 'Shift-click', options: { modifiers: ['Shift' as const] } },
+  { name: 'middle click', options: { button: 'middle' as const } },
+];
+
+for (const { name, options } of NEW_TAB_CLICKS) {
+  test(`issue 2 AC3: ${name} on a link opens it elsewhere and leaves this view`, async ({
+    page,
+    context,
+  }) => {
+    for (const { start, link, path, heading } of [
+      {
+        start: '/library',
+        link: navLink(page, 'Practice'),
+        path: '/practice',
+        heading: 'Practice',
+      },
+      { start: '/review', link: brandLink(page), path: '/library', heading: 'Library' },
+      { start: '/nope', link: notFoundLink(page), path: '/library', heading: 'Library' },
+    ]) {
+      await page.goto(start);
+      const before = await page.getByRole('heading', { level: 2 }).textContent();
+
+      const [opened] = await Promise.all([context.waitForEvent('page'), link.click(options)]);
+      await expect(opened).toHaveURL(path);
+      await expect(opened.getByRole('heading', { level: 2 })).toHaveText(heading);
+
+      await expect(page).toHaveURL(start);
+      await expect(page.getByRole('heading', { level: 2 })).toHaveText(before!);
+      await opened.close();
+    }
+  });
+}
+
+test('issue 2 AC9: the heading and title stay through links, Back and Forward', async ({
+  page,
+}) => {
+  await page.goto('/nope');
+  const steps = [
+    () => notFoundLink(page).click(),
+    () => navLink(page, 'Practice').click(),
+    () => navLink(page, 'Review').click(),
+    () => brandLink(page).click(),
+    () => page.goBack(),
+    () => page.goBack(),
+    () => page.goForward(),
+  ];
+  const headings = ['Library', 'Practice', 'Review', 'Library', 'Review', 'Practice', 'Review'];
+
+  for (const [index, step] of steps.entries()) {
+    await step();
+    await expect(page.getByRole('heading', { level: 2 })).toHaveText(headings[index]);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(['OffTab']);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page).toHaveTitle('OffTab');
+  }
+});
+
+test('issue 2 AC10: all four views share one designed header, navigation and panel', async ({
+  page,
+}) => {
+  const styleOf = (target: Locator) =>
+    target.evaluate((element) => {
+      const style = getComputedStyle(element);
+      return {
+        font: style.fontFamily,
+        colour: style.backgroundColor,
+        image: style.backgroundImage,
+        borderWidth: style.borderBottomWidth,
+        borderColour: style.borderBottomColor,
+        radius: style.borderTopLeftRadius,
+        shadow: style.boxShadow,
+      };
+    });
+  const designs = [];
+
+  for (const { path, heading } of VIEWS) {
+    await page.goto(path);
+    const header = page.getByRole('banner');
+    // The panel has no role of its own: it is what wraps the content inside main.
+    const panel = page.getByRole('main').locator(':scope > *');
+    await expect(panel).toHaveCount(1);
+    await expect(panel.getByRole('heading', { level: 2 })).toHaveText(heading);
+    await expect(header.getByRole('navigation', { name: 'Main' })).toBeVisible();
+
+    // The brand mark is decorative, so it has no role to query by.
+    const brandMark = brandLink(page).locator('svg');
+    await expect(brandMark).toBeVisible();
+    const size = await brandMark.boundingBox();
+    expect(size!.width).toBeGreaterThanOrEqual(24);
+    expect(size!.width).toBeLessThanOrEqual(64);
+
+    designs.push({
+      body: await styleOf(page.locator('body')),
+      header: await styleOf(header),
+      nav: await styleOf(mainNav(page)),
+      panel: await styleOf(panel),
+    });
+  }
+
+  const [first, ...rest] = designs;
+  for (const design of rest) expect(design).toEqual(first);
+  // Designed, not the browser's defaults: each part is drawn.
+  expect(first.header.borderWidth).not.toBe('0px');
+  expect(first.nav.radius).not.toBe('0px');
+  expect(first.panel.radius).not.toBe('0px');
+  expect(first.panel.borderWidth).not.toBe('0px');
+  expect(first.panel.image).not.toBe('none');
+});
+
+for (const { path } of VIEWS) {
+  test(`issue 2 AC10: keyboard focus on each link of ${path} can be seen`, async ({ page }) => {
+    await page.goto(path);
+    const links = page.getByRole('link');
+    const count = await links.count();
+    // Logo and three nav links, plus the Library link on the not-found view.
+    expect(count).toBe(path.endsWith('nope') ? 5 : 4);
+
+    for (let index = 0; index < count; index += 1) {
+      const link = links.nth(index);
+      await page.keyboard.press('Tab');
+      await expect(link).toBeFocused();
+      await expect(link).toHaveCSS('outline-style', 'solid');
+
+      // Compare pixels, so an outline that is transparent, clipped or background-coloured fails.
+      const box = (await link.boundingBox())!;
+      const clip = {
+        x: box.x - 8,
+        y: box.y - 8,
+        width: box.width + 16,
+        height: box.height + 16,
+      };
+      const focused = await page.screenshot({ clip, animations: 'disabled' });
+      await link.blur();
+      const blurred = await page.screenshot({ clip, animations: 'disabled' });
+      expect(focused.equals(blurred)).toBe(false);
+      // Back to where it was, so the next Tab moves on.
+      await link.focus();
+    }
+  });
+}
+
+test('issue 2 AC10: no view scrolls sideways on wider windows', async ({ page }) => {
+  for (const width of [1280, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const { path, heading } of VIEWS) {
+      await page.goto(path);
+      await expect(page.getByRole('heading', { level: 2 })).toHaveText(heading);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow).toBe(0);
+    }
+  }
+});
+
+for (const { path } of VIEWS) {
+  test(`issue 2 AC11: the logo is never marked as the current page on ${path}`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    await expect(brandLink(page)).toBeVisible();
+    await expect(brandLink(page)).not.toHaveAttribute('aria-current');
+    // No pill like the current nav link has.
+    await expect(brandLink(page)).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    await expect(brandLink(page)).toHaveCSS('background-image', 'none');
+  });
+}
+
+for (const path of ['/practice', '/review', '/nope', '/library/nope']) {
+  test(`issue 2 AC11: Enter on the logo link on ${path} goes to the Library`, async ({ page }) => {
+    await page.goto(path);
+    await mark(page);
+    await tabTo(page, brandLink(page));
+    await page.keyboard.press('Enter');
+
+    await expectView(page, '/library', 'Library', 'Library');
+    expect(await readMark(page)).toBe('kept');
+  });
+}
+
+test('issue 2 AC11: the logo on /library stays there without reload or a new entry', async ({
+  page,
+}) => {
+  await page.goto('/library');
+  await mark(page);
+  const entries = await page.evaluate(() => history.length);
+
+  await brandLink(page).click();
+
+  await expectView(page, '/library', 'Library', 'Library');
+  expect(await readMark(page)).toBe('kept');
+  expect(await page.evaluate(() => history.length)).toBe(entries);
+});
