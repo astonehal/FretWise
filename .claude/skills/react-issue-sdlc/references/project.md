@@ -20,7 +20,7 @@ record takes, and later get fit and "catchiness" feedback.
 | Language | TypeScript, strict | confirmed 2026-12-23, issue #1 |
 | Tests | Vitest + React Testing Library; Playwright (Chromium) | confirmed 2026-12-23, issue #1 |
 | Target browser | Current desktop Chrome/Edge | confirmed 2026-12-23, issue #1 |
-| Node version | `>=24.15.0` | changed 2026-12-23, issue #1 |
+| Node version | `>=26.0.0` | user, 2026-12-23, issue #1 |
 | Sample backing tracks | May be committed later, only with a recorded licence | user, 2026-12-23, issue #1 |
 
 Record a changed or newly made decision here, with its date and issue, in the same commit.

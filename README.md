@@ -6,7 +6,7 @@ currently shows a placeholder page.
 
 ## Requirements
 
-- [Node.js](https://nodejs.org/) 24.15.0 or newer, which includes npm
+- [Node.js](https://nodejs.org/) 26.0.0 or newer, which includes npm
 - A current desktop version of Chrome or Edge
 
 ## Install
