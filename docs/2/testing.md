@@ -27,7 +27,7 @@ The new assertions were checked by breaking the source one change at a time and 
 | Failure | Cause | State |
 |---------|-------|-------|
 | AC10 keyboard focus test, 1 in 294 | Test bug: Tab was pressed before React had drawn the links. A 500 ms delay added to the first render made 6 tests fail every time | fixed in 287a227; all 98 passed with the delay still in |
-| `net::ERR_ADDRESS_IN_USE` load failure, 3 in about 2,000 test runs, in different tests | Windows refuses the browser's `connect()` to the local server (error 10048). Why Windows does so is not known; see below | not fixed; open for the user to decide |
+| `net::ERR_ADDRESS_IN_USE` load failure, 3 in about 2,000 test runs, in different tests | Windows refuses the browser's `connect()` to the local server (error 10048). Why Windows does so is not known; see below | mitigated: dev-server tests run one at a time; not proven gone |
 
 ### Port error investigation
 
@@ -40,6 +40,12 @@ User at the first Phase 4 gate: "are the test runs overlapping? Investigate furt
 - Not Chromium's Windows port randomisation (a known cause of similar errors): Playwright 1.66.1 turns it off, and the observed source ports count upwards.
 - Not explained by the port counter wrapping round: one failure was nowhere near a wrap.
 - When the failed file is one the page needs (`src/main.tsx`), the page stays blank, so ignoring the console message alone would not stop the test failing.
+
+Decision, from the user: "Is there a way to only have tests in parallel that do not exhibit the problem and run the others one at a time".
+
+The failures hit different tests, so they cannot be split test by test. They are split by server: `chromium-dev` has `workers: 1` in `playwright.config.ts` (about 22 connections per page load, against 3 for the built app), and `chromium-built` stays parallel. Built-app tests still run alongside the one dev-server test.
+
+Result: `--repeat-each=10` gave 980 passed with no port error, and the normal run still takes about 40 seconds. At the earlier rate only one or two failures were expected in 980 runs, so this does not prove the error is gone. If it comes back, it is this known fault, to be reported and looked at again.
 
 ## Human verification
 
@@ -58,7 +64,7 @@ No app source has changed since the rename (`ea918e9`); only tests and docs.
 
 ## Verification
 
-`verify.sh` on the clean tree at 287a227:
+`verify.sh` on the clean tree at f6af139:
 
 ```
 RESULT step=lint exit=0
