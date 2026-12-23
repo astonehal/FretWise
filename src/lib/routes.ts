@@ -7,9 +7,14 @@ export const VIEWS: readonly { id: ViewId; path: `/${ViewId}`; label: string }[]
   { id: 'review', path: '/review', label: 'Review' },
 ];
 
+/** One trailing slash makes no difference: '/library/' is the same view as '/library'. */
+export function stripTrailingSlash(pathname: string): string {
+  return pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+}
+
 /** Matching is exact and case-sensitive, except that one trailing slash is ignored. */
 export function matchRoute(pathname: string): Route {
   if (pathname === '/') return 'library';
-  const path = pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+  const path = stripTrailingSlash(pathname);
   return VIEWS.find((view) => view.path === path)?.id ?? 'not-found';
 }

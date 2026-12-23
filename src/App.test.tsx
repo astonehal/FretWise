@@ -269,3 +269,34 @@ test('issue 2 AC12: focus stays on a nav or logo link that is still on the page'
   activate(screen.getByRole('link', { name: 'Go to the Library' }));
   expect(document.activeElement).toBe(viewHeading('Library'));
 });
+
+test.each([
+  ['/library/', 'Library'],
+  ['/practice/', 'Practice'],
+  ['/review/', 'Review'],
+])(
+  'issue 2 AC7: the current link on %s replaces the entry with the plain address',
+  (path, name) => {
+    renderAt(path);
+    const length = history.length;
+
+    fireEvent.click(navLink(name));
+
+    expectView(path.slice(0, -1), name, name);
+    expect(history.length).toBe(length);
+
+    // Positive control: a link to another view does add an entry.
+    fireEvent.click(navLink(name === 'Review' ? 'Library' : 'Review'));
+    expect(history.length).toBe(length + 1);
+  },
+);
+
+test('issue 2 AC11: the logo on /library/ adds no history entry', () => {
+  renderAt('/library/');
+  const length = history.length;
+
+  fireEvent.click(screen.getByRole('link', { name: 'OffTab' }));
+
+  expect(location.pathname).toBe('/library');
+  expect(history.length).toBe(length);
+});
