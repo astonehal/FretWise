@@ -68,6 +68,8 @@ tasks:
 - Untrusted input (sidecar JSON, audio files, filenames) is validated at the boundary.
 - A new dependency needs a reason, a licence check and the user's yes at the gate.
 - A claim that existing code already satisfies an AC names the code and the test proving it.
+- A design that changes `playwright.config.ts` or needs browser flags or fixtures follows
+  "Browser facts" in `phase4-testing.md`.
 
 ## Spikes
 

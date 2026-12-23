@@ -14,3 +14,7 @@ playwright-report/
 *.ogg
 *.m4a
 *.webm
+*.aac
+*.aif
+*.aiff
+*.opus

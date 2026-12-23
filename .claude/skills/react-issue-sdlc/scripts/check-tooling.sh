@@ -11,6 +11,7 @@ for t in git gh node npm; do
   fi
 done
 command -v gh >/dev/null 2>&1 && { gh auth status >/dev/null 2>&1 && echo "OK: gh authenticated" || echo "MISSING: gh login (run: gh auth login)"; }
+git config user.email >/dev/null 2>&1 || echo "MISSING: git commit identity (ask the user; on a public repo suggest their GitHub noreply address, set for this repo only)"
 
 echo "--- repo ---"
 if [ "$(git rev-parse --is-inside-work-tree 2>/dev/null)" != "true" ]; then

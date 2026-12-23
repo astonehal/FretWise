@@ -45,6 +45,7 @@ Source: <url>  |  Milestone: <name>
 
 ## Notes
 
+- Phrase each open question so that "yes" accepts the recommendation.
 - Number the issue's own checklist items first, in order (AC1..), then any added criteria. Mark
   each added one `(added)` so the user can see and reject it.
 - Add the unstated behaviour a user would expect only as `(added)` criteria or open questions:
