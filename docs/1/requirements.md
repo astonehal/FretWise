@@ -49,6 +49,7 @@ None; this is the first issue.
 
 All answered at the Phase 1 gate on 2026-12-23: every recommendation accepted.
 
+- Q4: changed later the same day, after code review, to `>=26.0.0` (see the design amendment).
 - Q6: confirmed no, Prettier leaves `.claude/` and `docs/` alone.
 - Q7: add the formats. The user may later commit some sample backing tracks so the app does not ship without any; that would be an explicit `!` exception in `.gitignore`, with a licence recorded beside each file.
 

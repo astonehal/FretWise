@@ -150,4 +150,9 @@ tasks:
 
 Playwright now has two `webServer` entries and two projects: `chromium-dev` (dev server, port 5174) and `chromium-built` (`vite build` + `vite preview`, port 4174, never reused), because the phase 4 rules require testing the built app and AC1 is about `npm run dev`. Both use `channel: 'chromium'`: the default headless shell never requests the favicon, so it missed that console error. No AC changed.
 
+## Amendment 2026-12-23 (Phase 5, review round 1)
+
+- **Node floor** is now `>=26.0.0`, replacing `>=24.15.0` above and in Q4 of the requirements. User's words: "Change it to >=26.0.0 everywhere". `@types/node` moves to `^26.6.12` to match.
+- **Vite command lock:** separate ports were not enough to let e2e run beside a hand-started server. Both Playwright server commands now pass `--bypass-lock`.
+
 ## Status: APPROVED
