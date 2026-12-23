@@ -27,7 +27,19 @@ The new assertions were checked by breaking the source one change at a time and 
 | Failure | Cause | State |
 |---------|-------|-------|
 | AC10 keyboard focus test, 1 in 294 | Test bug: Tab was pressed before React had drawn the links. A 500 ms delay added to the first render made 6 tests fail every time | fixed in 287a227; all 98 passed with the delay still in |
-| `net::ERR_ADDRESS_IN_USE` console error, 3 in about 2,000 test runs, in different tests | A connection to the local test server was refused at socket level. Seen on the built app (a file load) and on the dev server (Vite's live-reload WebSocket). Likely Windows reusing a port that is still closing (about 1,700 in that state); this last step is not proven | not fixed; open for the user to decide at this gate |
+| `net::ERR_ADDRESS_IN_USE` load failure, 3 in about 2,000 test runs, in different tests | Windows refuses the browser's `connect()` to the local server (error 10048). Why Windows does so is not known; see below | not fixed; open for the user to decide |
+
+### Port error investigation
+
+User at the first Phase 4 gate: "are the test runs overlapping? Investigate further".
+
+- Separate test runs did not overlap: they ran one after another, and no server or test browser was left behind.
+- Tests inside one run do overlap (4 workers on 2 servers). Stress loads with 4 workers hit the error (2 in 72,000 requests); 1 worker did not (0 in 15,000). The 1-worker sample is too small to show that overlap is the cause.
+- The browser's network log shows the operating system refusing the connection within 1 ms, before the server is involved.
+- 36,000 plain Node connections to a local server, up to 32 at once, gave no errors.
+- Not Chromium's Windows port randomisation (a known cause of similar errors): Playwright 1.66.1 turns it off, and the observed source ports count upwards.
+- Not explained by the port counter wrapping round: one failure was nowhere near a wrap.
+- When the failed file is one the page needs (`src/main.tsx`), the page stays blank, so ignoring the console message alone would not stop the test failing.
 
 ## Human verification
 
