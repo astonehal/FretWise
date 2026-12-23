@@ -42,6 +42,11 @@ Open the local URL that is printed, normally <http://localhost:5173/>. Press Ctr
 | `npm run test`         | Runs the unit and component tests once                    |
 | `npm run test:e2e`     | Runs the browser tests against the dev server and a build |
 
+## Backing track metadata
+
+Each backing track has a JSON file beside it that states its key, tempo and, optionally, chord
+changes. The app does not load tracks yet. See [the sidecar format](docs/sidecar-format.md).
+
 ## Audio files
 
 This repository is public. Do not commit backing tracks or recorded takes; `.gitignore` excludes
