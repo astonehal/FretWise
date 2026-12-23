@@ -1,0 +1,59 @@
+# Issue 2: Testing
+
+## End-to-end coverage
+
+All tests are in `e2e/shell.spec.ts`, named `issue 2 AC<k>: ...`, and run on the dev server and the built app.
+
+| AC | Test | Reachable by the user via | Result |
+|----|------|---------------------------|--------|
+| AC1 | One nav with three links above the content, on five addresses | opening each address | pass |
+| AC2 | Each view's heading is visible after direct open and reload | address bar, F5 | pass |
+| AC3 | Click and Enter on each link; one `aria-current` with heavier weight and filled background; none on not-found; Ctrl, Shift and middle click open elsewhere | mouse, Tab and Enter | pass |
+| AC4 | `/nope` and `/library/nope` kept as typed; the not-found link and all three nav links work from both | address bar, links | pass |
+| AC5 | `/` becomes `/library`; one Back returns to the empty tab | address bar, Back | pass |
+| AC6 | Direct open and reload of five addresses with no console errors | address bar, F5 | pass |
+| AC7 | Back and Forward match view, address and marked link | browser Back and Forward | pass |
+| AC8 | Nav and not-found links keep the same document, by click and by Enter | click, Enter | pass |
+| AC9 | One level 1 heading and tab title "OffTab", also after link clicks, Back and Forward | links, Back, Forward | pass |
+| AC10 | Same header, mark, nav and panel styles on every view; keyboard focus visibly changes every link; no sideways scroll at 1024, 1280 and 1920 px | Tab, window width | pass for these clauses; the look is the user's judgement |
+| AC11 | Logo mark and name go to Library by click and Enter without reload; never marked current; on `/library` adds no history entry | click, Tab and Enter | pass |
+
+No stand-ins: every action is done through the browser UI.
+
+The new assertions were checked by breaking the source one change at a time and seeing the matching tests fail. The exceptions are the view heading's visibility, the 1280 and 1920 px widths and the logo background, which were not broken separately.
+
+## Intermittent failures
+
+| Failure | Cause | State |
+|---------|-------|-------|
+| AC10 keyboard focus test, 1 in 294 | Test bug: Tab was pressed before React had drawn the links. A 500 ms delay added to the first render made 6 tests fail every time | fixed in 287a227; all 98 passed with the delay still in |
+| `net::ERR_ADDRESS_IN_USE` console error, 3 in about 2,000 test runs, in different tests | A connection to the local test server was refused at socket level. Seen on the built app (a file load) and on the dev server (Vite's live-reload WebSocket). Likely Windows reusing a port that is still closing (about 1,700 in that state); this last step is not proven | not fixed; open for the user to decide at this gate |
+
+## Human verification
+
+- T5, on `c166d5f`: "All passed".
+- T8, on `836f0b0`: "the new logo and the click on the title are working as expected".
+- Phase 3 gate: the user confirmed seeing "OffTab" in the header and browser tab.
+
+No app source has changed since the rename (`ea918e9`); only tests and docs.
+
+## Gaps
+
+- Whether the look is good enough (AC10) and whether the mark reads as crosses (AC11) are the user's judgement.
+- Chromium only, which covers the Chrome/Edge target; Edge itself was not run.
+- Meta-click and Alt-click are covered by unit tests only.
+- No screen reader check.
+
+## Verification
+
+`verify.sh` on the clean tree at 287a227:
+
+```
+RESULT step=lint exit=0
+RESULT step=typecheck exit=0
+RESULT step=test exit=0   (45 passed)
+RESULT step=build exit=0
+RESULT step=test:e2e exit=0   (98 passed)
+```
+
+## Status: DRAFT
