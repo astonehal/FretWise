@@ -28,7 +28,8 @@ export default defineConfig({
     },
     {
       // Never reused: a server already on the port could be serving a stale build.
-      command: 'npm run build && npx vite preview --host 127.0.0.1 --port 4174 --strictPort --bypass-lock',
+      command:
+        'npm run build && npx vite preview --host 127.0.0.1 --port 4174 --strictPort --bypass-lock',
       url: builtUrl,
       reuseExistingServer: false,
     },
