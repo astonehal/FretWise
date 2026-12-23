@@ -17,9 +17,11 @@ record takes, and later get fit and "catchiness" feedback.
 | Platform | Local web app, React + Vite + Web Audio API | issue #1, overview section 2 |
 | Persistence | Local only; no sync, no server | overview (recommended) |
 | Scoring scope | Monophonic single-note lines | overview (recommended) |
-| Language | TypeScript, strict | skill default, confirm at issue #1's Phase 1 gate |
-| Tests | Vitest + React Testing Library; Playwright (Chromium) | skill default, confirm at issue #1 |
-| Target browser | Current desktop Chrome/Edge | skill default, confirm at issue #1 |
+| Language | TypeScript, strict | confirmed 2026-12-23, issue #1 |
+| Tests | Vitest + React Testing Library; Playwright (Chromium) | confirmed 2026-12-23, issue #1 |
+| Target browser | Current desktop Chrome/Edge | confirmed 2026-12-23, issue #1 |
+| Node version | `>=24` | confirmed 2026-12-23, issue #1 |
+| Sample backing tracks | May be committed later, only with a recorded licence | user, 2026-12-23, issue #1 |
 
 Record a changed or newly made decision here, with its date and issue, in the same commit.
 

@@ -27,7 +27,7 @@ None; this is the first issue.
 2. Given a fresh clone, when the source tree is listed, then `src/components/`, `src/lib/` and `src/data/` exist (each tracked by git, even if it holds only a placeholder).
 3. Given the installed project, when `npm run lint` and `npm run format:check` are run on the committed code, then ESLint and Prettier each run from committed config and exit 0. When a lint violation or a formatting violation is introduced, the matching script exits non-zero. `npm run format` rewrites files to fix formatting.
 4. Given the README, when someone follows it from a fresh clone, then it gives the required Node version, the install step (including the Playwright browser install) and the commands to run, build, lint, format, typecheck and test the app, and each command works as written.
-5. Given files under `node_modules/`, `dist/`, `/tracks/` or `/takes/`, or with the extension `.mp3`, `.wav`, `.flac`, `.ogg`, `.m4a` or `.webm`, when `git check-ignore` is run on them, then each is reported as ignored.
+5. Given files under `node_modules/`, `dist/`, `/tracks/` or `/takes/`, or with the extension `.mp3`, `.wav`, `.flac`, `.ogg`, `.m4a`, `.webm`, `.aac`, `.aif`, `.aiff` or `.opus`, when `git check-ignore` is run on them, then each is reported as ignored.
 6. (added) Given the installed project, when `npm run typecheck` is run, then `tsc --noEmit` checks app, unit test and e2e code in TypeScript strict mode and exits 0. A deliberate type error in any of these makes it exit non-zero.
 7. (added) Given the installed project, when `npm run test` is run, then Vitest runs once (no watch mode), includes at least one React Testing Library test of the placeholder page, and exits 0. A failing test makes it exit non-zero.
 8. (added) Given the installed project, when `npm run build` is run, then a production build is written to `dist/` and the command exits 0.
@@ -47,7 +47,10 @@ None; this is the first issue.
 
 ## Open questions
 
-Approving the doc accepts the recommended answers.
+All answered at the Phase 1 gate on 2026-12-23: every recommendation accepted.
+
+- Q6: confirmed no, Prettier leaves `.claude/` and `docs/` alone.
+- Q7: add the formats. The user may later commit some sample backing tracks so the app does not ship without any; that would be an explicit `!` exception in `.gitignore`, with a licence recorded beside each file.
 
 1. Use TypeScript in strict mode? Recommended: yes. The theory engine and metadata parsing benefit from type checking, and adopting it now costs least.
 2. Use Vitest with React Testing Library for unit and component tests, and Playwright (Chromium only) for e2e? Recommended: yes.
@@ -57,4 +60,4 @@ Approving the doc accepts the recommended answers.
 6. Should Prettier reformat the existing Markdown and agent/skill files? Recommended: no. Exclude `.claude/` and `docs/` in `.prettierignore` so the scaffold commit does not rewrite them.
 7. Should `.gitignore` also exclude other audio formats (`.aac`, `.aif`, `.aiff`, `.opus`)? Recommended: yes, add them, because the repo is public. If accepted, they become part of the AC5 check.
 
-## Status: DRAFT
+## Status: APPROVED
