@@ -31,16 +31,16 @@ Open the local URL that is printed, normally <http://localhost:5173/>. Press Ctr
 
 ## Commands
 
-| Command                | What it does                                               |
-| ---------------------- | ---------------------------------------------------------- |
-| `npm run dev`          | Starts the development server                              |
-| `npm run build`        | Writes a production build to `dist/`                       |
-| `npm run lint`         | Runs ESLint and checks formatting with Prettier            |
-| `npm run format`       | Rewrites files to fix formatting                           |
-| `npm run format:check` | Checks formatting without changing files                   |
-| `npm run typecheck`    | Type checks the app and test code                          |
-| `npm run test`         | Runs the unit and component tests once                     |
-| `npm run test:e2e`     | Runs the browser tests; starts its own server on port 5174 |
+| Command                | What it does                                              |
+| ---------------------- | --------------------------------------------------------- |
+| `npm run dev`          | Starts the development server                             |
+| `npm run build`        | Writes a production build to `dist/`                      |
+| `npm run lint`         | Runs ESLint and checks formatting with Prettier           |
+| `npm run format`       | Rewrites files to fix formatting                          |
+| `npm run format:check` | Checks formatting without changing files                  |
+| `npm run typecheck`    | Type checks the app and test code                         |
+| `npm run test`         | Runs the unit and component tests once                    |
+| `npm run test:e2e`     | Runs the browser tests against the dev server and a build |
 
 ## Audio files
 

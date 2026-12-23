@@ -1,16 +1,27 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// Not the dev default (5173), so a running dev server does not break the e2e run.
-const url = 'http://127.0.0.1:5174';
+// Not the Vite defaults (5173, 4173), so a running server does not break the e2e run.
+const devUrl = 'http://127.0.0.1:5174';
+const builtUrl = 'http://127.0.0.1:4174';
 
 export default defineConfig({
   testDir: 'e2e',
   forbidOnly: !!process.env.CI,
-  use: { baseURL: url },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
-  webServer: {
-    command: 'npm run dev -- --host 127.0.0.1 --port 5174 --strictPort',
-    url,
-    reuseExistingServer: !process.env.CI,
-  },
+  projects: [
+    { name: 'chromium-dev', use: { ...devices['Desktop Chrome'], baseURL: devUrl } },
+    { name: 'chromium-built', use: { ...devices['Desktop Chrome'], baseURL: builtUrl } },
+  ],
+  webServer: [
+    {
+      command: 'npm run dev -- --host 127.0.0.1 --port 5174 --strictPort',
+      url: devUrl,
+      reuseExistingServer: !process.env.CI,
+    },
+    {
+      // Never reused: a server already on the port could be serving a stale build.
+      command: 'npm run build && npx vite preview --host 127.0.0.1 --port 4174 --strictPort',
+      url: builtUrl,
+      reuseExistingServer: false,
+    },
+  ],
 });
