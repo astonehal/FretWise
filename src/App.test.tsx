@@ -38,10 +38,10 @@ function navLinks() {
   return within(screen.getByRole('navigation', { name: 'Main' })).getAllByRole('link');
 }
 
-test('issue 1 AC7: the placeholder page shows the FretWise heading', () => {
+test('issue 1 AC7: the placeholder page shows the OffTab heading', () => {
   renderApp();
 
-  expect(screen.queryByRole('heading', { level: 1, name: 'FretWise' })).not.toBeNull();
+  expect(screen.queryByRole('heading', { level: 1, name: 'OffTab' })).not.toBeNull();
 });
 
 const routes = [
@@ -85,11 +85,11 @@ test('issue 2 AC4: the not-found view links to the Library', () => {
   expect(location.pathname).toBe('/nope');
 });
 
-test.each(routes)('issue 2 AC9: %s has FretWise as the only level 1 heading', (pathname) => {
+test.each(routes)('issue 2 AC9: %s has OffTab as the only level 1 heading', (pathname) => {
   renderAt(pathname);
 
   const headings = screen.getAllByRole('heading', { level: 1 });
-  expect(headings.map((heading) => heading.textContent)).toEqual(['FretWise']);
+  expect(headings.map((heading) => heading.textContent)).toEqual(['OffTab']);
 });
 
 test('issue 2 AC3: activating each nav link shows its view and changes the address', () => {
@@ -196,14 +196,14 @@ test('issue 2 AC7: unmounting removes the address listeners', () => {
   const added = vi.spyOn(window, 'addEventListener');
   const removed = vi.spyOn(window, 'removeEventListener');
   const watched = (calls: unknown[][]) =>
-    calls.filter(([type]) => type === 'popstate' || type === 'fretwise:navigate');
+    calls.filter(([type]) => type === 'popstate' || type === 'offtab:navigate');
 
   const { unmount } = renderAt('/library');
   unmount();
 
   const listeners = watched(added.mock.calls);
   expect(new Set(listeners.map(([type]) => type))).toEqual(
-    new Set(['popstate', 'fretwise:navigate']),
+    new Set(['popstate', 'offtab:navigate']),
   );
   expect(watched(removed.mock.calls)).toEqual(listeners.map(([type, fn]) => [type, fn]));
 });
@@ -213,7 +213,7 @@ test.each(['/practice', '/review', '/nope'])(
   (pathname) => {
     renderAt(pathname);
 
-    const brand = screen.getByRole('link', { name: 'FretWise' });
+    const brand = screen.getByRole('link', { name: 'OffTab' });
     fireEvent.click(brand.querySelector('svg') ?? brand);
 
     expect(location.pathname).toBe('/library');

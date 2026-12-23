@@ -75,4 +75,14 @@ From the user after the T5 try-out:
 
 The logo mark must not read as crosses; the user judges the new one.
 
+## Amendment 2026-12-23: project renamed to OffTab
+
+From the user:
+
+> "We also need to rename the project.  FretWise is already used by several similar guitar apps and services."
+>
+> "yes, rename the app and the GitHub repository to OffTab.  I've also checked the new logo and the click on the title are working as expected."
+
+Where this document says "FretWise" above, read "OffTab": the heading, browser tab title, logo link name and repository (`astonehal/OffTab`). The internal navigation event is `offtab:navigate`. The `docs/1/` records keep the old name, and the local folder is renamed by the user afterwards. The second quote also completes T8 (logo link and new mark checked by the user on commit `836f0b0`).
+
 ## Status: APPROVED

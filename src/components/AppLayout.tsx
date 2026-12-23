@@ -17,7 +17,7 @@ export function AppLayout({ route, children }: { route: Route; children: ReactNo
           <h1>
             <Link to="/library" className="brand">
               <BrandMark />
-              FretWise
+              OffTab
             </Link>
           </h1>
           <nav aria-label="Main">

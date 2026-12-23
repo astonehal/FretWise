@@ -1,6 +1,6 @@
 ---
 name: react-issue-sdlc
-description: This skill should be used when the user asks to "implement issue #<n>", "work on issue <n>", "run the SDLC for issue <n>", "start requirements for issue <n>", "continue the SDLC for issue <n>", or otherwise wants the six-phase requirements-to-retrospective lifecycle run for a GitHub issue of a local React web app, chiefly FretWise (astonehal/FretWise).
+description: This skill should be used when the user asks to "implement issue #<n>", "work on issue <n>", "run the SDLC for issue <n>", "start requirements for issue <n>", "continue the SDLC for issue <n>", or otherwise wants the six-phase requirements-to-retrospective lifecycle run for a GitHub issue of a local React web app, chiefly OffTab (astonehal/OffTab).
 version: 0.1.0
 argument-hint: <issue number>
 ---

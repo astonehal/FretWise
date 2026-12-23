@@ -33,7 +33,7 @@ const navLink = (page: Page, name: string) =>
 const notFoundLink = (page: Page) =>
   page.getByRole('link', { name: 'Go to the Library', exact: true });
 
-const brandLink = (page: Page) => page.getByRole('link', { name: 'FretWise', exact: true });
+const brandLink = (page: Page) => page.getByRole('link', { name: 'OffTab', exact: true });
 
 const fontWeight = (link: Locator) =>
   link.evaluate((element) => Number(getComputedStyle(element).fontWeight));
@@ -82,9 +82,9 @@ for (const { path, heading, current } of VIEWS) {
 
     await expect(page.getByRole('navigation')).toHaveCount(1);
     await expect(mainNav(page).getByRole('link')).toHaveText(LABELS);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(['FretWise']);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(['OffTab']);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(page).toHaveTitle('FretWise');
+    await expect(page).toHaveTitle('OffTab');
   });
 
   test(`issue 2 AC2 AC6: ${path} opens directly and survives a reload`, async ({ page }) => {
@@ -229,7 +229,7 @@ test('issue 2 AC10: no view scrolls sideways at 1024 px wide', async ({ page }) 
 
 for (const path of ['/practice', '/review', '/nope']) {
   test(`issue 2 AC11: the logo and name on ${path} go to the Library`, async ({ page }) => {
-    for (const target of ['svg', 'text=FretWise']) {
+    for (const target of ['svg', 'text=OffTab']) {
       await page.goto(path);
       await page.evaluate(() => document.body.setAttribute('data-same-page', ''));
 

@@ -187,4 +187,14 @@ T3 also checks AC10's keyboard outline and no sideways scroll at 1024 px. T5 als
 | T7 | Logo link and new mark | claude-code | T2 | `src/components/AppLayout.tsx`, `src/components/icons.tsx`, `src/app.css`, tests | 11 |
 | T8 | Try the logo click and judge the new mark | human | T7 | none | 11 |
 
+## Amendment 2026-12-23: project renamed to OffTab
+
+From the user:
+
+> "We also need to rename the project.  FretWise is already used by several similar guitar apps and services."
+>
+> "yes, rename the app and the GitHub repository to OffTab.  I've also checked the new logo and the click on the title are working as expected."
+
+Where this document says "FretWise" above, read "OffTab": the heading, browser tab title, logo link name and repository (`astonehal/OffTab`). The internal navigation event is `offtab:navigate`. The `docs/1/` records keep the old name, and the local folder is renamed by the user afterwards. The second quote also completes T8 (logo link and new mark checked by the user on commit `836f0b0`).
+
 ## Status: APPROVED

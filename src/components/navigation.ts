@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react';
 
 // pushState and replaceState fire no event of their own; Back and Forward fire popstate.
-const NAVIGATE_EVENT = 'fretwise:navigate';
+const NAVIGATE_EVENT = 'offtab:navigate';
 
 function subscribe(onChange: () => void) {
   window.addEventListener('popstate', onChange);

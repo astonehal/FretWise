@@ -1,9 +1,9 @@
-# Project profile: FretWise
+# Project profile: OffTab
 
 A guitar improvisation practice app: play along to backing tracks with an interactive fretboard,
 record takes, and later get fit and "catchiness" feedback.
 
-- Repo: `astonehal/FretWise` (**public**). Default branch: `main`.
+- Repo: `astonehal/OffTab` (**public**). Default branch: `main`.
 - High-level requirements: `docs/requirements-overview.md`.
 - Issues carry a `phase-<0..6>` label, an area label, a milestone and their own acceptance
   criteria checklist. The issue's checklist is the starting contract.
@@ -21,6 +21,7 @@ record takes, and later get fit and "catchiness" feedback.
 | Tests | Vitest + React Testing Library; Playwright (Chromium) | confirmed 2026-12-23, issue #1 |
 | Target browser | Current desktop Chrome/Edge | confirmed 2026-12-23, issue #1 |
 | Node version | `>=26.0.0` | user, 2026-12-23, issue #1 |
+| Product name | OffTab (was FretWise, which other guitar products use) | user, 2026-12-23, issue #2 |
 | Sample backing tracks | May be committed later, only with a recorded licence | user, 2026-12-23, issue #1 |
 
 Record a changed or newly made decision here, with its date and issue, in the same commit.
