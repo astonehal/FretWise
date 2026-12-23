@@ -31,7 +31,7 @@ None.
 | Name already used by other guitar products | after T7, 2026-12-23 | user | done (renamed to OffTab) |
 | Rename the local `Documents\FretWise` folder | rename, 2026-12-23 | user | done: the working folder is now `Documents\OffTab` |
 
-The user's try-outs were on commits before the rename, so the OffTab heading and browser tab title are covered by automated tests only.
+The try-outs for T5 and T8 were on commits before the rename. At the Phase 3 gate the user confirmed seeing "OffTab" in the header and the browser tab.
 
 ## Verification
 
@@ -45,4 +45,4 @@ RESULT step=build exit=0
 RESULT step=test:e2e exit=0   (50 passed)
 ```
 
-## Status: DRAFT
+## Status: APPROVED
