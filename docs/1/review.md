@@ -19,4 +19,4 @@ No findings.
 
 Clean. Known limits: Node 26.0.0 itself was not run (all runs on 26.7.0). Another `vite build` running at the same moment could still make e2e fail through Vite's build lock (not reproduced). The Node 24 gap in earlier phase docs no longer applies.
 
-## Status: DRAFT
+## Status: APPROVED
