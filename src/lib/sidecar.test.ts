@@ -244,6 +244,40 @@ describe('unknown fields', () => {
     expect(errors[0].message).toContain(field);
   });
 
+  it.each([
+    ['', '""'],
+    [' ', '" "'],
+    ['a\nb', '"a\\nb"'],
+    ['a.b', '"a.b"'],
+    ['a\u2028b\u0085c', '"a\\u2028b\\u0085c"'],
+  ])('issue 3 AC11: quotes and escapes the unknown name %j', (name, shown) => {
+    const errors = errorsFor({
+      ...base,
+      [name]: 1,
+      key: { ...base.key, [name]: 1 },
+      chords: [{ time: 0, chord: 'A', [name]: 1 }],
+    });
+
+    const fields = [shown, `key.${shown}`, `chords[0].${shown}`];
+    expect(errors.map((error) => error.field)).toStrictEqual(fields);
+    for (const [index, error] of errors.entries()) {
+      expect(error.message).toContain(`${FILE}: ${fields[index]}: found 1, expected `);
+    }
+  });
+
+  it('issue 3 AC3: escapes line separators in a string found', () => {
+    const [error] = errorsFor({ ...base, tempo: 'a\u2028b\u0085c' });
+
+    expect(error.message).toContain('found "a\\u2028b\\u0085c",');
+  });
+
+  it('issue 3 AC8: keeps the reason for invalid JSON on one line', () => {
+    const failure = failureOf('{"a":\n x}');
+
+    expect(failure.message).toContain('not valid JSON');
+    expect(failure.message).not.toContain('\n');
+  });
+
   it('issue 3 AC11: rejects __proto__ as an unknown field', () => {
     const text = '{"key":{"tonic":"A","mode":"major"},"tempo":90,"__proto__":{"title":"x"}}';
 

@@ -81,6 +81,10 @@ const KEY_FIELDS = ['tonic', 'mode'];
 const CHORD_FIELDS = ['time', 'chord'];
 // The "u" flag matches how JSON Schema validators read "pattern".
 const CHORD_REGEXP = new RegExp(CHORD_PATTERN, 'u');
+// A field name of only these can be shown as it is.
+const PLAIN_NAME = /^[\p{L}\p{N}_$-]+$/u;
+// Control, format, line separator and paragraph separator characters.
+const UNPRINTABLE = /[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/gu;
 
 type JsonObject = Record<string, unknown>;
 
@@ -99,9 +103,23 @@ function cut(text: string): string {
   return text.length > MAX_SHOWN ? `${text.slice(0, MAX_SHOWN)}...` : text;
 }
 
+/** Writes characters that would break or disguise a line of a message as \u escapes. */
+function escapeUnprintable(text: string): string {
+  return text.replace(UNPRINTABLE, (character) =>
+    Array.from(
+      { length: character.length },
+      (_, i) => `\\u${character.charCodeAt(i).toString(16).padStart(4, '0')}`,
+    ).join(''),
+  );
+}
+
+function quote(text: string): string {
+  return escapeUnprintable(JSON.stringify(cut(text)));
+}
+
 /** Never serialises a container, which could be huge or deeply nested. */
 function describe(value: unknown): string {
-  if (typeof value === 'string') return JSON.stringify(cut(value));
+  if (typeof value === 'string') return quote(value);
   if (Array.isArray(value)) return 'an array';
   if (typeof value === 'object' && value !== null) return 'an object';
   return String(value);
@@ -154,7 +172,8 @@ function rejectUnknown(
   for (const name of Object.keys(object)) {
     if (known.has(name)) continue;
     const expected = `no field of this name (allowed: ${allowed.join(', ')})`;
-    invalid(report, `${prefix}${cut(name)}`, object[name], expected);
+    const shown = PLAIN_NAME.test(name) ? cut(name) : quote(name);
+    invalid(report, `${prefix}${shown}`, object[name], expected);
   }
 }
 
@@ -258,7 +277,8 @@ export function parseSidecarText(text: string, fileName: string): SidecarParseRe
   try {
     value = JSON.parse(text);
   } catch (error) {
-    const reason = error instanceof Error ? error.message : String(error);
+    // The reason can quote the file, line breaks included.
+    const reason = escapeUnprintable(error instanceof Error ? error.message : String(error));
     return notJson(`not valid JSON (${reason}). Check the syntax and save the file as UTF-8`);
   }
   return validateSidecar(value, fileName);
