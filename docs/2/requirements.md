@@ -91,4 +91,12 @@ Review finding, put to the user, who chose "Fix it now".
 
 12. (added) Given keyboard focus on a link that disappears when activated (the not-found view's "Go to the Library"), when the new view is shown, then focus is on that view's heading, not lost. Focus is left alone on first load, on the "/" redirect, and when the focused element is still on the page (nav and logo links).
 
+## Amendment 2026-12-23: no ring on the focused heading
+
+From the user after trying the review fixes:
+
+> "They work, however, when go to the library is selected by tab and enter the word library in the main body text is surrounded by a yellow rounded edge border until tab is hit again."
+
+AC12 is unchanged: focus still moves to the heading. The heading draws no focus ring. Links keep theirs (AC10).
+
 ## Status: APPROVED

@@ -506,8 +506,7 @@ for (const path of ['/nope', '/library/nope']) {
 
     await expectView(page, '/library', 'Library', 'Library');
     await expect(heading).toBeFocused();
-    await expect(heading).toHaveCSS('outline-style', 'solid');
-    // The same amber ring as a focused link.
-    await expect(heading).toHaveCSS('outline-color', 'rgb(255, 193, 99)');
+    // The heading is not a control, so it takes focus without drawing a ring.
+    await expect(heading).toHaveCSS('outline-style', 'none');
   });
 }

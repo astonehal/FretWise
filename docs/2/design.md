@@ -203,4 +203,12 @@ Where this document says "FretWise" above, read "OffTab": the heading, browser t
 - **Trailing slash.** `/library/` and `/library` are the same view, so navigating between them replaces the history entry instead of adding one.
 - **Playwright config.** The "Deep links (AC6)" note that `playwright.config.ts` is unchanged no longer holds: `chromium-dev` now has `workers: 1` (see `testing.md`).
 
+## Amendment 2026-12-23: no ring on the focused heading
+
+From the user after trying the review fixes:
+
+> "They work, however, when go to the library is selected by tab and enter the word library in the main body text is surrounded by a yellow rounded edge border until tab is hit again."
+
+`.panel h2:focus` has no outline. Screen readers still get the focus move; a sighted keyboard user sees the view change but no focus marker until the next Tab.
+
 ## Status: APPROVED

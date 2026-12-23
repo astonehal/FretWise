@@ -119,8 +119,7 @@ nav a[aria-current='page'] {
   font-weight: 700;
 }
 
-a:focus-visible,
-.panel h2:focus-visible {
+a:focus-visible {
   outline: 3px solid var(--accent-strong);
   outline-offset: 2px;
 }
@@ -172,9 +171,11 @@ main {
   font-size: 2rem;
   letter-spacing: -0.025em;
   line-height: 1.2;
-  /* Rounds the focus ring, like the one on the pill-shaped links. */
-  border-radius: 0.5rem;
-  padding-inline: 0.5rem;
+}
+
+/* Focused only by script, to say the view changed. It is not a control, so it draws no ring. */
+.panel h2:focus {
+  outline: none;
 }
 
 .panel p {
