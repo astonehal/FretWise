@@ -207,3 +207,17 @@ test('issue 2 AC7: unmounting removes the address listeners', () => {
   );
   expect(watched(removed.mock.calls)).toEqual(listeners.map(([type, fn]) => [type, fn]));
 });
+
+test.each(['/practice', '/review', '/nope'])(
+  'issue 2 AC11: clicking the logo and name on %s goes to the Library',
+  (pathname) => {
+    renderAt(pathname);
+
+    const brand = screen.getByRole('link', { name: 'FretWise' });
+    fireEvent.click(brand.querySelector('svg') ?? brand);
+
+    expect(location.pathname).toBe('/library');
+    expect(screen.queryByRole('heading', { level: 2, name: 'Library' })).not.toBeNull();
+    expect(brand.hasAttribute('aria-current')).toBe(false);
+  },
+);

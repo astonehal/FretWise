@@ -14,10 +14,12 @@ export function AppLayout({ route, children }: { route: Route; children: ReactNo
     <>
       <header className="topbar">
         <div className="topbar-inner">
-          <div className="brand">
-            <BrandMark />
-            <h1>FretWise</h1>
-          </div>
+          <h1>
+            <Link to="/library" className="brand">
+              <BrandMark />
+              FretWise
+            </Link>
+          </h1>
           <nav aria-label="Main">
             {VIEWS.map((view) => {
               const NavIcon = NAV_ICONS[view.id];

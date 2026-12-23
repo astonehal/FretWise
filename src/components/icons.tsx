@@ -62,7 +62,7 @@ export function BrandMark() {
         className="brand-pick"
         d="M16 30C9 23 3 15 3 9.5 3 4 9 2 16 2s13 2 13 7.5C29 15 23 23 16 30Z"
       />
-      <path className="brand-strings" d="M11 8v11M16 8v15M21 8v11M8 12h16" />
+      <path className="brand-wave" d="M8 11v4M12 8v10M16 11v5M20 7v12M24 11v4" />
     </svg>
   );
 }

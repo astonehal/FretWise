@@ -175,4 +175,16 @@ Then say whether the links and the current-page marking are easy to read.
 
 T3 also checks AC10's keyboard outline and no sideways scroll at 1024 px. T5 also asks whether the look is good enough.
 
+## Amendment 2026-12-23: logo link and new mark (AC11)
+
+> "All passed, however, I now want clicking on the FretWise logo or the name to go to the library page.  I'd also like the fretwise logo to be changed so it looks less like 3 christian crosses inside the pic"
+
+- The brand is `<h1><Link to="/library" className="brand">`, so the heading is still named "FretWise". It is now the first stop in the tab order.
+- The mark inside the pick is five upright sound-wave bars, with no crossbar.
+
+| ID | Task | Type | Depends on | Files | ACs |
+|----|------|------|------------|-------|-----|
+| T7 | Logo link and new mark | claude-code | T2 | `src/components/AppLayout.tsx`, `src/components/icons.tsx`, `src/app.css`, tests | 11 |
+| T8 | Try the logo click and judge the new mark | human | T7 | none | 11 |
+
 ## Status: APPROVED

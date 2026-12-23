@@ -65,4 +65,14 @@ This replaces the accepted recommendation of open question 4 (minimal styling) a
 
 10. (added) Given any of the four views, when it is shown, then it uses one consistent designed style (header with brand mark, navigation, content panel); the current nav link is distinguished by more than colour; a link focused by keyboard has a visible outline; and the page does not scroll sideways at 1024 px wide or more. Whether it looks good enough is judged by the user.
 
+## Amendment 2026-12-23: logo link and new mark
+
+From the user after the T5 try-out:
+
+> "All passed, however, I now want clicking on the FretWise logo or the name to go to the library page.  I'd also like the fretwise logo to be changed so it looks less like 3 christian crosses inside the pic"
+
+11. (added) Given any view, when the FretWise logo or name is activated, then the Library view is shown without a full page reload. The logo is not marked as the current page.
+
+The logo mark must not read as crosses; the user judges the new one.
+
 ## Status: APPROVED

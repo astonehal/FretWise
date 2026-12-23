@@ -33,6 +33,8 @@ const navLink = (page: Page, name: string) =>
 const notFoundLink = (page: Page) =>
   page.getByRole('link', { name: 'Go to the Library', exact: true });
 
+const brandLink = (page: Page) => page.getByRole('link', { name: 'FretWise', exact: true });
+
 const fontWeight = (link: Locator) =>
   link.evaluate((element) => Number(getComputedStyle(element).fontWeight));
 const background = (link: Locator) =>
@@ -187,6 +189,11 @@ test('issue 2 AC10: a link focused by keyboard has a visible outline', async ({ 
       return { style: style.outlineStyle, width: parseFloat(style.outlineWidth) };
     });
 
+  // The logo link comes first in the tab order.
+  await page.keyboard.press('Tab');
+  await expect(brandLink(page)).toBeFocused();
+  expect((await outline(brandLink(page))).style).toBe('solid');
+
   for (const label of LABELS) {
     const link = navLink(page, label);
     expect((await outline(link)).style).toBe('none');
@@ -219,3 +226,17 @@ test('issue 2 AC10: no view scrolls sideways at 1024 px wide', async ({ page }) 
   });
   expect(await overflow()).toBeGreaterThan(0);
 });
+
+for (const path of ['/practice', '/review', '/nope']) {
+  test(`issue 2 AC11: the logo and name on ${path} go to the Library`, async ({ page }) => {
+    for (const target of ['svg', 'text=FretWise']) {
+      await page.goto(path);
+      await page.evaluate(() => document.body.setAttribute('data-same-page', ''));
+
+      await brandLink(page).locator(target).click();
+
+      await expectView(page, '/library', 'Library', 'Library');
+      await expect(page.locator('body')).toHaveAttribute('data-same-page', '');
+    }
+  });
+}
