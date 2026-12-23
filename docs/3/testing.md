@@ -23,6 +23,8 @@ The app has no UI that calls the loader, so the browser tests (`e2e/sidecar.spec
 
 The new specs ran three times (`--repeat-each=3`): 36 passed, 36 skipped (the built-app project).
 
+Review round 1 added unit tests for AC3 (long and odd strings), AC8 (never rejects), AC11 (unknown names quoted and escaped), AC14 (documented exception) and every chord quality and tonic (AC1, AC14). The browser specs are unchanged and still pass; see `review.md`.
+
 ## Finding
 
 **A UTF-16 sidecar with a byte-order mark loads successfully in Chromium.** The design's edge-case table says a non-UTF-8 file normally ends as `invalid-json`, and `docs/sidecar-format.md` says to save as UTF-8. Chromium's `Blob.text()` decodes UTF-16 when a mark is present (reproduced); Node does not, so the unit tests cannot see it. No acceptance criterion covers it, and no committed test asserts this case. UTF-16 without a mark is rejected as expected.
