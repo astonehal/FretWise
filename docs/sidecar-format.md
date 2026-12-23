@@ -82,6 +82,8 @@ change it or leave the line out for a sidecar kept elsewhere.
 The schema cannot state these, so an editor that uses the schema does not report them.
 
 - **Chord time order.** Each `time` must be greater than the one before it.
+- **Finite chord times.** A `time` too large to be held as a number, such as `1e400`, is rejected.
+  The schema file alone does not require this.
 - **File size.** A sidecar over 1 MiB (1,048,576 bytes) is not read and is reported as unreadable.
 - **File name.** The matching rule above.
 

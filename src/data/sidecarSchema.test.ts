@@ -9,6 +9,7 @@ import {
   TONICS,
 } from '../lib/sidecar';
 import { SIDECAR_FIXTURES, type SidecarFixture } from '../lib/sidecar.fixtures';
+import docText from '../../docs/sidecar-format.md?raw';
 import schemaText from './sidecar.schema.json?raw';
 
 interface SchemaNode {
@@ -93,6 +94,18 @@ describe('sidecar JSON Schema', () => {
 
     expect(objects.map(([path]) => path)).toStrictEqual(['', 'key', 'chords[]']);
     for (const [, node] of objects) expect(node.additionalProperties).toBe(false);
+  });
+
+  it('issue 3 AC14: documents that only the app rejects a non-finite chord time', () => {
+    const text =
+      '{"key":{"tonic":"A","mode":"major"},"tempo":90,"chords":[{"time":1e400,"chord":"A"}]}';
+    // Ajv's strict mode refuses Infinity by itself; the schema as written does not.
+    const schemaAlone = new Ajv({ strict: true, strictNumbers: false }).compile(schema);
+    const appOnly = docText.split('## Rules checked only by the app')[1].split('\n## ')[0];
+
+    expect(schemaAlone(JSON.parse(text))).toBe(true);
+    expect(parseSidecarText(text, 'a.json').ok).toBe(false);
+    expect(appOnly).toContain('1e400');
   });
 
   it.each(SIDECAR_FIXTURES.filter(isJson))(
