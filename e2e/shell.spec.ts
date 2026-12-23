@@ -68,7 +68,11 @@ async function expectView(page: Page, path: string, heading: string, current: st
   }).toPass();
 }
 
+// The page can finish loading before React has drawn it, and a Tab pressed then goes nowhere.
+const appRendered = (page: Page) => expect(brandLink(page)).toBeVisible();
+
 async function tabTo(page: Page, link: Locator) {
+  await appRendered(page);
   // The page has at most four links, so this is enough presses to reach any of them.
   for (let press = 0; press < 5; press += 1) {
     await page.keyboard.press('Tab');
@@ -189,6 +193,7 @@ test('issue 2 AC8: the nav and not-found links do not reload the page', async ({
 
 test('issue 2 AC10: a link focused by keyboard has a visible outline', async ({ page }) => {
   await page.goto('/library');
+  await appRendered(page);
   const outline = (link: Locator) =>
     link.evaluate((element) => {
       const style = getComputedStyle(element);
@@ -396,6 +401,7 @@ test('issue 2 AC10: all four views share one designed header, navigation and pan
 for (const { path } of VIEWS) {
   test(`issue 2 AC10: keyboard focus on each link of ${path} can be seen`, async ({ page }) => {
     await page.goto(path);
+    await appRendered(page);
     const links = page.getByRole('link');
     const count = await links.count();
     // Logo and three nav links, plus the Library link on the not-found view.
