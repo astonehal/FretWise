@@ -23,6 +23,7 @@ record takes, and later get fit and "catchiness" feedback.
 | Node version | `>=26.0.0` | user, 2026-12-23, issue #1 |
 | Product name | OffTab (was FretWise, which other guitar products use) | user, 2026-12-23, issue #2 |
 | Sample backing tracks | May be committed later, only with a recorded licence | user, 2026-12-23, issue #1 |
+| Look | Designed dark theme with amber accent (`src/app.css`); new views match it | user, 2026-12-23, issue #2 |
 
 Record a changed or newly made decision here, with its date and issue, in the same commit.
 
@@ -49,6 +50,10 @@ spikes/           Throwaway research code; never imported by src/
 | `test:e2e` | Playwright, against the dev server and the built app; its config starts both |
 
 `bash .claude/skills/react-issue-sdlc/scripts/verify.sh` runs all five checks.
+
+Known fault: on Windows a browser test rarely fails with `net::ERR_ADDRESS_IN_USE` (issue #2,
+cause not known). `chromium-dev` therefore runs with `workers: 1`; keep it. If the error returns,
+read `docs/2/testing.md` first and tell the user.
 
 ## Out of scope (unless the user says otherwise)
 

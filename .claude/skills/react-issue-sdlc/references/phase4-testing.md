@@ -9,6 +9,10 @@ Goal: show the whole feature meets every AC in a real browser, beyond Phase 3's 
    per AC.
 3. A failure is a real defect or a test bug; say which, with evidence. Do not record a failure
    as a known limitation without the user's agreement.
+   Call a cause known only if you can trigger the failure at will or show the mechanism;
+   otherwise write "cause not known". Investigate and try a workaround before offering it. For
+   a failure seen at rate p, about 3/p clean runs are needed to suggest it is gone; with fewer,
+   say "not proven gone".
 4. Run `verify.sh` on the committed tree. Run the new specs three times
    (`--repeat-each=3`) to catch flakiness.
 5. For visual ACs, capture screenshots and open them yourself before claiming a pass.

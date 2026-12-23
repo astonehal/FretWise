@@ -45,7 +45,8 @@ Only the user can relax this cadence; record it if they do.
   call that proof: test scheduling math as pure functions, and real audio behaviour in
   Playwright (or `OfflineAudioContext` in the browser).
 - Fake timers do not move `AudioContext.currentTime`; inject the clock.
-- No test depends on wall-clock sleeps. Await a condition.
+- No test depends on wall-clock sleeps. Await a condition. In Playwright, await a rendered
+  element before `page.keyboard`, which does not wait for one.
 - Test teardown: unmount and assert listeners, frames, nodes and streams are released.
 - A console error or React warning in a test run is a failure.
 - No `any`, `@ts-ignore` or `eslint-disable` without a comment giving the reason.
