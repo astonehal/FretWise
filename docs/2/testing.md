@@ -17,6 +17,7 @@ All tests are in `e2e/shell.spec.ts`, named `issue 2 AC<k>: ...`, and run on the
 | AC9 | One level 1 heading and tab title "OffTab", also after link clicks, Back and Forward | links, Back, Forward | pass |
 | AC10 | Same header, mark, nav and panel styles on every view; keyboard focus visibly changes every link; no sideways scroll at 1024, 1280 and 1920 px | Tab, window width | pass for these clauses; the look is the user's judgement |
 | AC11 | Logo mark and name go to Library by click and Enter without reload; never marked current; on `/library` adds no history entry | click, Tab and Enter | pass |
+| AC12 | Enter on the not-found link puts focus on the new heading; nav and logo links keep focus; opening a page moves nothing | Tab and Enter | pass (added in review) |
 
 No stand-ins: every action is done through the browser UI.
 
@@ -53,7 +54,7 @@ Result: `--repeat-each=10` gave 980 passed with no port error, and the normal ru
 - T8, on `836f0b0`: "the new logo and the click on the title are working as expected".
 - Phase 3 gate: the user confirmed seeing "OffTab" in the header and browser tab.
 
-No app source has changed since the rename (`ea918e9`); only tests and docs.
+The try-outs above predate the code review fixes (`36af1e2` focus, `ee50927` trailing slash), which changed app source. Those two changes are covered by automated tests only.
 
 ## Gaps
 
@@ -64,14 +65,14 @@ No app source has changed since the rename (`ea918e9`); only tests and docs.
 
 ## Verification
 
-`verify.sh` on the clean tree at f6af139:
+`verify.sh` on the clean tree at 7ea9803 (after the review fixes):
 
 ```
 RESULT step=lint exit=0
 RESULT step=typecheck exit=0
-RESULT step=test exit=0   (45 passed)
+RESULT step=test exit=0   (56 passed)
 RESULT step=build exit=0
-RESULT step=test:e2e exit=0   (98 passed)
+RESULT step=test:e2e exit=0   (102 passed)
 ```
 
 ## Status: APPROVED
