@@ -61,4 +61,4 @@ The criteria above assume the recommended answers to the open questions.
 6. **Other fields.** Besides `key`, `tempo` and `chords`, should the only allowed fields be an optional `title` (non-empty text; #4 falls back to the file name), an optional `version` (must be 1; absent means 1) and an optional `$schema` (for editor hints), with anything else rejected so that typos such as `chord` are caught?
 7. **Schema form.** Should we commit a formal JSON Schema file plus a short documentation page, keep the validator hand-written with no new runtime dependency, and add a JSON Schema validator as a development-only dependency for the agreement test in criterion 14?
 
-## Status: DRAFT
+## Status: APPROVED

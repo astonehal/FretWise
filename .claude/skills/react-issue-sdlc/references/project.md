@@ -24,6 +24,7 @@ record takes, and later get fit and "catchiness" feedback.
 | Product name | OffTab (was FretWise, which other guitar products use) | user, 2026-12-23, issue #2 |
 | Sample backing tracks | May be committed later, only with a recorded licence | user, 2026-12-23, issue #1 |
 | Look | Designed dark theme with amber accent (`src/app.css`); new views match it | user, 2026-12-23, issue #2 |
+| Sidecar format | `<track>.json` beside the audio; key tonic + major or minor; tempo 20-300 BPM; chord times in seconds; strict chord symbols; unknown fields rejected. Details: `docs/3/requirements.md` | user, 2026-12-23, issue #3 |
 
 Record a changed or newly made decision here, with its date and issue, in the same commit.
 
