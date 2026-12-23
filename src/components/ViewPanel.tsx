@@ -13,7 +13,8 @@ export function ViewPanel({
     <section className="panel">
       <div className="panel-body">
         <span className="badge">{icon}</span>
-        <h2>{title}</h2>
+        {/* Focusable by script only: see useHeadingFocus. */}
+        <h2 tabIndex={-1}>{title}</h2>
         {children}
       </div>
     </section>

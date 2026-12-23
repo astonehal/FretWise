@@ -6,6 +6,7 @@ import { navigate, usePathname } from './components/navigation';
 import { NotFoundView } from './components/NotFoundView';
 import { PracticeView } from './components/PracticeView';
 import { ReviewView } from './components/ReviewView';
+import { useHeadingFocus } from './components/useHeadingFocus';
 import { matchRoute, type Route } from './lib/routes';
 
 const VIEW_COMPONENTS: Record<Route, ComponentType> = {
@@ -19,6 +20,7 @@ export function App() {
   const pathname = usePathname();
   const route = matchRoute(pathname);
   const View = VIEW_COMPONENTS[route];
+  useHeadingFocus(route);
 
   useEffect(() => {
     if (pathname === '/') navigate('/library', { replace: true });

@@ -273,15 +273,21 @@ test('issue 2 AC8: links activated with Enter do not reload the page', async ({ 
   await tabTo(page, notFoundLink(page));
   await page.keyboard.press('Enter');
   await expectView(page, '/library', 'Library', 'Library');
+  // The activated link is gone, so the new view's heading takes the focus (AC12).
+  await expect(page.getByRole('heading', { level: 2 })).toBeFocused();
 
-  for (const label of ['Practice', 'Review', 'Library']) {
-    // Reverse tabbing reaches the nav from wherever the last activation left the focus.
-    await navLink(page, label).focus();
-    await page.keyboard.press('Shift+Tab');
-    await page.keyboard.press('Tab');
+  // Keyboard only from here: back from the heading to the nav, then between its links.
+  for (const { label, keys } of [
+    { label: 'Practice', keys: ['Shift+Tab', 'Shift+Tab'] },
+    { label: 'Review', keys: ['Tab'] },
+    { label: 'Library', keys: ['Shift+Tab', 'Shift+Tab'] },
+  ]) {
+    for (const key of keys) await page.keyboard.press(key);
     await expect(navLink(page, label)).toBeFocused();
     await page.keyboard.press('Enter');
     await expectView(page, `/${label.toLowerCase()}`, label, label);
+    // The link is still on the page, so it keeps the focus.
+    await expect(navLink(page, label)).toBeFocused();
   }
 
   expect(await readMark(page)).toBe('kept');
@@ -483,3 +489,24 @@ test('issue 2 AC11: the logo on /library stays there without reload or a new ent
   expect(await readMark(page)).toBe('kept');
   expect(await page.evaluate(() => history.length)).toBe(entries);
 });
+
+for (const path of ['/nope', '/library/nope']) {
+  test(`issue 2 AC12: Enter on the Library link on ${path} focuses the new heading`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    await appRendered(page);
+    const heading = page.getByRole('heading', { level: 2 });
+    // Positive control for the check below: nothing is focused on first load.
+    await expect(heading).not.toBeFocused();
+
+    await tabTo(page, notFoundLink(page));
+    await page.keyboard.press('Enter');
+
+    await expectView(page, '/library', 'Library', 'Library');
+    await expect(heading).toBeFocused();
+    await expect(heading).toHaveCSS('outline-style', 'solid');
+    // The same amber ring as a focused link.
+    await expect(heading).toHaveCSS('outline-color', 'rgb(255, 193, 99)');
+  });
+}

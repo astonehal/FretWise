@@ -221,3 +221,51 @@ test.each(['/practice', '/review', '/nope'])(
     expect(brand.hasAttribute('aria-current')).toBe(false);
   },
 );
+
+const viewHeading = (name: string) => screen.getByRole('heading', { level: 2, name });
+
+/** Focuses a link before activating it, as a keyboard does; fireEvent.click alone does not. */
+function activate(link: HTMLElement) {
+  link.focus();
+  fireEvent.click(link);
+}
+
+test.each(['/nope', '/library/nope'])(
+  'issue 2 AC12: focus moves to the new heading when the focused link on %s disappears',
+  (pathname) => {
+    renderAt(pathname);
+
+    activate(screen.getByRole('link', { name: 'Go to the Library' }));
+
+    expect(document.activeElement).toBe(viewHeading('Library'));
+  },
+);
+
+test.each([
+  ['/library', 'Library'],
+  ['/nope', 'Page not found'],
+  ['/', 'Library'],
+])('issue 2 AC12: opening %s leaves focus alone', (pathname, heading) => {
+  renderAt(pathname);
+
+  expect(document.activeElement).toBe(document.body);
+
+  // Positive control: the same heading can take focus.
+  viewHeading(heading).focus();
+  expect(document.activeElement).toBe(viewHeading(heading));
+});
+
+test('issue 2 AC12: focus stays on a nav or logo link that is still on the page', () => {
+  renderAt('/nope');
+
+  for (const link of [navLink('Practice'), screen.getByRole('link', { name: 'OffTab' })]) {
+    activate(link);
+    expect(document.activeElement).toBe(link);
+  }
+
+  // Positive control: a view change does move focus once the focused link is gone.
+  history.pushState(null, '', '/nope');
+  fireEvent.popState(window);
+  activate(screen.getByRole('link', { name: 'Go to the Library' }));
+  expect(document.activeElement).toBe(viewHeading('Library'));
+});
