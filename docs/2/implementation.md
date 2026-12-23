@@ -29,13 +29,13 @@ None.
 | Minimal styling was too basic | T1 early look, 2026-12-23 | user | done (T6) |
 | Logo should link to Library and not read as crosses | T5, 2026-12-23 | user | done (T7, T8) |
 | Name already used by other guitar products | after T7, 2026-12-23 | user | done (renamed to OffTab) |
-| Rename the local `Documents\\FretWise` folder | rename, 2026-12-23 | user | owner-accepted: done by the user after the session closes |
+| Rename the local `Documents\\FretWise` folder | rename, 2026-12-23 | user | done: the working folder is now `Documents\\OffTab` |
 
 The user's try-outs were on commits before the rename, so the OffTab heading and browser tab title are covered by automated tests only.
 
 ## Verification
 
-`verify.sh` on the tree committed as ea918e9:
+`verify.sh` on a clean tree at 8a15c2d, run from the renamed folder:
 
 ```
 RESULT step=lint exit=0
