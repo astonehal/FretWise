@@ -1,7 +1,8 @@
-import type { ComponentType } from 'react';
+import { useEffect, type ComponentType } from 'react';
 import './app.css';
 import { AppLayout } from './components/AppLayout';
 import { LibraryView } from './components/LibraryView';
+import { navigate, usePathname } from './components/navigation';
 import { NotFoundView } from './components/NotFoundView';
 import { PracticeView } from './components/PracticeView';
 import { ReviewView } from './components/ReviewView';
@@ -15,8 +16,13 @@ const VIEW_COMPONENTS: Record<Route, ComponentType> = {
 };
 
 export function App() {
-  const route = matchRoute(window.location.pathname);
+  const pathname = usePathname();
+  const route = matchRoute(pathname);
   const View = VIEW_COMPONENTS[route];
+
+  useEffect(() => {
+    if (pathname === '/') navigate('/library', { replace: true });
+  }, [pathname]);
 
   return (
     <AppLayout route={route}>

@@ -1,6 +1,7 @@
 import type { ComponentType, ReactNode } from 'react';
 import { VIEWS, type Route, type ViewId } from '../lib/routes';
 import { BrandMark, LibraryIcon, PracticeIcon, ReviewIcon } from './icons';
+import { Link } from './Link';
 
 const NAV_ICONS: Record<ViewId, ComponentType> = {
   library: LibraryIcon,
@@ -21,14 +22,10 @@ export function AppLayout({ route, children }: { route: Route; children: ReactNo
             {VIEWS.map((view) => {
               const NavIcon = NAV_ICONS[view.id];
               return (
-                <a
-                  key={view.id}
-                  href={view.path}
-                  aria-current={view.id === route ? 'page' : undefined}
-                >
+                <Link key={view.id} to={view.path} current={view.id === route}>
                   <NavIcon />
                   {view.label}
-                </a>
+                </Link>
               );
             })}
           </nav>
