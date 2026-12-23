@@ -199,7 +199,7 @@ Where this document says "FretWise" above, read "OffTab": the heading, browser t
 
 ## Amendment 2026-12-23: review round 1
 
-- **Focus (AC12).** The view heading (`h2`) gets `tabIndex={-1}`. When the route changes and the focused element has been removed (`document.activeElement` is `body`), the new heading is focused. Nothing happens on first load or the "/" redirect, where the route does not change. No new dependency.
+- **Focus (AC12).** The view heading (`h2`) gets `tabIndex={-1}`. When the route changes and the focused element has been removed (`document.activeElement` is `body`), the new heading is focused. Nothing happens on first load or the "/" redirect, where the route does not change. No new dependency. The hook is `src/components/useHeadingFocus.ts`. A view change with nothing focused, such as Back after clicking empty space, also focuses the heading; this is intended. The browser usually shows no ring after mouse use, but does after a reload followed by Back.
 - **Trailing slash.** `/library/` and `/library` are the same view, so navigating between them replaces the history entry instead of adding one.
 - **Playwright config.** The "Deep links (AC6)" note that `playwright.config.ts` is unchanged no longer holds: `chromium-dev` now has `workers: 1` (see `testing.md`).
 

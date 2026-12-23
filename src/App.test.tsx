@@ -300,3 +300,14 @@ test('issue 2 AC11: the logo on /library/ adds no history entry', () => {
   expect(location.pathname).toBe('/library');
   expect(history.length).toBe(length);
 });
+
+test('issue 2 AC12: a view change with nothing focused also focuses the new heading', () => {
+  renderAt('/library');
+  expect(document.activeElement).toBe(document.body);
+
+  // What Back or Forward does: the address changes, then popstate fires.
+  history.pushState(null, '', '/review');
+  fireEvent.popState(window);
+
+  expect(document.activeElement).toBe(viewHeading('Review'));
+});
