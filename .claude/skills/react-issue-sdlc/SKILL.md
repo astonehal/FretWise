@@ -137,7 +137,9 @@ If an agent type is not listed in the session (agents load at session start), us
 
 Start the dev server only when a step needs it, in the background, and stop it by its task id
 when done. Never stop a process you did not start: if port 5173 is taken, it is probably the
-user's own server, so use it or pick another port.
+user's own server, so use it, or start yours with
+`npm run dev -- --port <port> --strictPort --bypass-lock` (Vite refuses a second dev server for
+the project without that last flag).
 
 ## Pausing
 

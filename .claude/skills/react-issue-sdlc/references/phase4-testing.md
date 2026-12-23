@@ -16,8 +16,9 @@ Goal: show the whole feature meets every AC in a real browser, beyond Phase 3's 
 
 ## Browser facts
 
-- Test the built app (`vite build` + `vite preview`), through Playwright's `webServer` config,
-  so dev-only behaviour cannot hide a broken build.
+- Every spec runs against both the dev server and the built app (`vite build` + `vite preview`),
+  the two projects in `playwright.config.ts`. Keep both, so dev-only behaviour cannot hide a
+  broken build.
 - Microphone: Chromium flags `--use-fake-ui-for-media-stream`,
   `--use-fake-device-for-media-stream` and `--use-file-for-fake-audio-capture=<fixture.wav>`,
   plus the `microphone` permission. Cover the denied-permission path too.

@@ -17,6 +17,7 @@ own commit first. Before issue #1 there is nothing to verify.
    Each prompt carries: issue number, task row, the ACs it covers, the architecture notes and
    interfaces, and the commands from the profile.
 3. `human` tasks: the user does them. Give numbered steps with the expected result of each,
+   saying in plain words where to look ("the browser's own tab, at the top of the window"),
    batched into one message, and wait. Never tick one off with your own automation.
 4. A blocker or a wrong design assumption: amend (see phase 2) before building further on it.
 5. Before the gate:
@@ -31,7 +32,8 @@ own commit first. Before issue #1 there is nothing to verify.
 3. Write the minimum code to pass, then refactor with tests green.
 4. A test of "nothing happens" needs a positive control proving the action would otherwise have
    an effect.
-5. Commit with the test: `feat(issue-<n>): T<k> <summary>`.
+5. Run `verify.sh --no-e2e`; when every check passes, commit with the test:
+   `feat(issue-<n>): T<k> <summary>`. Review fixes use the phase 5 message.
 
 Only the user can relax this cadence; record it if they do.
 

@@ -36,16 +36,16 @@ e2e/              Playwright specs
 spikes/           Throwaway research code; never imported by src/
 ```
 
-## Commands (npm scripts that issue #1 must create)
+## Commands (npm scripts)
 
 | Script | Purpose |
 |---|---|
 | `dev` | Vite dev server |
-| `lint` | ESLint |
+| `lint` | ESLint and the Prettier check; `npm run format` fixes formatting |
 | `typecheck` | `tsc --noEmit` over app and tests |
 | `test` | Vitest, single run (not watch mode) |
 | `build` | Production build |
-| `test:e2e` | Playwright; its config starts the server itself |
+| `test:e2e` | Playwright, against the dev server and the built app; its config starts both |
 
 `bash .claude/skills/react-issue-sdlc/scripts/verify.sh` runs all five checks.
 
