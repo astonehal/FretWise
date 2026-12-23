@@ -197,4 +197,10 @@ From the user:
 
 Where this document says "FretWise" above, read "OffTab": the heading, browser tab title, logo link name and repository (`astonehal/OffTab`). The internal navigation event is `offtab:navigate`. The `docs/1/` records keep the old name, and the local folder is renamed by the user afterwards. The second quote also completes T8 (logo link and new mark checked by the user on commit `836f0b0`).
 
+## Amendment 2026-12-23: review round 1
+
+- **Focus (AC12).** The view heading (`h2`) gets `tabIndex={-1}`. When the route changes and the focused element has been removed (`document.activeElement` is `body`), the new heading is focused. Nothing happens on first load or the "/" redirect, where the route does not change. No new dependency.
+- **Trailing slash.** `/library/` and `/library` are the same view, so navigating between them replaces the history entry instead of adding one.
+- **Playwright config.** The "Deep links (AC6)" note that `playwright.config.ts` is unchanged no longer holds: `chromium-dev` now has `workers: 1` (see `testing.md`).
+
 ## Status: APPROVED

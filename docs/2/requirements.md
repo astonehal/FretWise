@@ -85,4 +85,10 @@ From the user:
 
 Where this document says "FretWise" above, read "OffTab": the heading, browser tab title, logo link name and repository (`astonehal/OffTab`). The internal navigation event is `offtab:navigate`. The `docs/1/` records keep the old name, and the local folder is renamed by the user afterwards. The second quote also completes T8 (logo link and new mark checked by the user on commit `836f0b0`).
 
+## Amendment 2026-12-23: focus after a removed link (AC12)
+
+Review finding, put to the user, who chose "Fix it now".
+
+12. (added) Given keyboard focus on a link that disappears when activated (the not-found view's "Go to the Library"), when the new view is shown, then focus is on that view's heading, not lost. Focus is left alone on first load, on the "/" redirect, and when the focused element is still on the page (nav and logo links).
+
 ## Status: APPROVED
