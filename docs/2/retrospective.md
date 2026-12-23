@@ -16,16 +16,18 @@ Paths are inside `.claude/skills/react-issue-sdlc/`.
 
 | # | File | Change | Rationale | Disposition |
 |---|------|--------|-----------|-------------|
-| 1 | `references/project.md` | Record the look: designed dark theme with amber accent; new views match it | later UI issues | |
-| 2 | `references/phase2-design.md` | Add amendment tasks to the yaml block too | the gate script reads only yaml | |
-| 3 | `references/phase3-implementation.md` | In Playwright, wait for a rendered element before `page.keyboard` | test race | |
-| 4 | `references/phase4-testing.md` | Call a cause known only if reproducible or shown; investigate before offering a workaround; size repeat runs to the failure rate | rejected gate | |
-| 5 | `references/project.md` | Note the known Windows port error and why `chromium-dev` has `workers: 1` | avoid repeating the investigation | |
-| 6 | `references/phase5-review.md` | A question about a fix says what the user will see or hear change | unwanted ring | |
-| 7 | `references/phase5-review.md` | Behaviour fixes update `testing.md` coverage and gaps; later verification runs go only in `review.md` | stale doc | |
-| 8 | `references/phase5-review.md` | Add a Verification section to the template | needed by 7 | |
-| 9 | `references/phase5-review.md` | A code change after the try-out is re-reviewed, or `review.md` says it was not | the ring removal was not re-reviewed | |
+| 1 | `references/project.md` | Record the look: designed dark theme with amber accent; new views match it | later UI issues | applied |
+| 2 | `references/phase2-design.md` | Add amendment tasks to the yaml block too | the gate script reads only yaml | applied |
+| 3 | `references/phase3-implementation.md` | In Playwright, wait for a rendered element before `page.keyboard` | test race | applied |
+| 4 | `references/phase4-testing.md` | Call a cause known only if reproducible or shown; investigate before offering a workaround; size repeat runs to the failure rate | rejected gate | applied |
+| 5 | `references/project.md` | Note the known Windows port error and why `chromium-dev` has `workers: 1` | avoid repeating the investigation | applied |
+| 6 | `references/phase5-review.md` | A question about a fix says what the user will see or hear change | unwanted ring | applied |
+| 7 | `references/phase5-review.md` | Behaviour fixes update `testing.md` coverage and gaps; later verification runs go only in `review.md` | stale doc | applied |
+| 8 | `references/phase5-review.md` | Add a Verification section to the template | needed by 7 | applied |
+| 9 | `references/phase5-review.md` | A code change after the try-out is re-reviewed, or `review.md` says it was not | the ring removal was not re-reviewed | applied |
 
 ## Skill changes applied
 
-## Status: DRAFT
+All nine, on the user's choice "Apply all": `project.md` (1, 5), `phase2-design.md` (2), `phase3-implementation.md` (3), `phase4-testing.md` (4), `phase5-review.md` (6 to 9).
+
+## Status: APPROVED
