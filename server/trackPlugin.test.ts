@@ -5,8 +5,15 @@ import type { AddressInfo } from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 import { createServer, preview, type PreviewServer, type ViteDevServer } from 'vite';
-import { afterAll, beforeAll, describe, expect, test } from 'vitest';
+import { afterAll, beforeAll, describe, expect, test, vi } from 'vitest';
+import { readListing } from './trackLibrary.ts';
 import { trackLibrary } from './trackPlugin';
+
+// Passes through, so that one test can hand the server a listing that cannot be serialised.
+vi.mock('./trackLibrary.ts', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('./trackLibrary.ts')>();
+  return { readListing: vi.fn(actual.readListing) };
+});
 
 let root: string;
 let dev: ViteDevServer;
@@ -115,6 +122,25 @@ describe.each([
 
     expect(reply.status).toBe(200);
     expect(JSON.parse(reply.body)).toEqual({ status: 'not-found', root: 'tracks' });
+  });
+
+  test('issue 4 AC11: a listing that cannot be serialised is a 500, and serving goes on', async () => {
+    // What JSON.stringify does for a listing over the engine's string limit.
+    const tooLong = {
+      toJSON() {
+        throw new RangeError('Invalid string length');
+      },
+    };
+    vi.mocked(readListing).mockResolvedValueOnce(tooLong as never);
+    const unanswered = new Promise<{ status: string; body: string }>((resolve) =>
+      setTimeout(() => resolve({ status: 'no reply', body: '' }), 2000),
+    );
+
+    const reply = await Promise.race([send(server(), '/api/tracks'), unanswered]);
+
+    expect(reply.status).toBe(500);
+    expect(JSON.parse(reply.body)).toEqual({ status: 'error' });
+    expect((await send(server(), '/api/tracks')).status).toBe(200);
   });
 
   test('issue 4 AC21: there is no file route', async () => {

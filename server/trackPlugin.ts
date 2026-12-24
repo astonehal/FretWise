@@ -38,6 +38,8 @@ export function trackLibrary(options: { dir?: string }): Plugin {
       }
       const params = new URLSearchParams(query < 0 ? '' : url.slice(query + 1));
       function reply(status: number, body: unknown) {
+        // Before the headers: a listing too long for one string throws, and can still get a 500.
+        const text = JSON.stringify(body);
         res
           .writeHead(status, {
             'Content-Type': 'application/json; charset=utf-8',
@@ -45,15 +47,14 @@ export function trackLibrary(options: { dir?: string }): Plugin {
             'Cross-Origin-Resource-Policy': 'same-origin',
             'X-Content-Type-Options': 'nosniff',
           })
-          .end(JSON.stringify(body));
+          .end(text);
       }
-      readListing(tracksDir, label, params.get('folder') ?? '').then(
-        (listing) => reply(200, listing),
-        (error: unknown) => {
+      readListing(tracksDir, label, params.get('folder') ?? '')
+        .then((listing) => reply(200, listing))
+        .catch((error: unknown) => {
           logger.error(`Could not list the track folder: ${String(error)}`);
           reply(500, { status: 'error' });
-        },
-      );
+        });
     };
   }
 
