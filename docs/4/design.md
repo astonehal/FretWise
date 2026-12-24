@@ -267,4 +267,4 @@ In the project folder run `npm run dev`, then open `localhost:5173/library` (or 
 
 Then say whether the list is easy to read.
 
-## Status: DRAFT
+## Status: APPROVED
