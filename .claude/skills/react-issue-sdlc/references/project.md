@@ -26,6 +26,7 @@ record takes, and later get fit and "catchiness" feedback.
 | Look | Designed dark theme with amber accent (`src/app.css`); new views match it | user, 2026-12-23, issue #2 |
 | Sidecar format | `<track>.json` beside the audio; key tonic + major or minor; tempo 20-300 BPM; chord times in seconds; strict chord symbols; unknown fields rejected. Details: `docs/3/requirements.md` | user, 2026-12-23, issue #3 |
 | Schema form | JSON Schema draft-07 in `src/data/` beside a hand-written validator; `ajv` is a development dependency, used only in tests | user, 2026-12-23, issue #3 |
+| Track folder | Fixed `tracks/` in the project root (git-ignored), served by the Vite dev and preview servers; no folder picker; subfolders browsable with up and root; a page refresh shows new files | user, 2026-12-24, issue #4 |
 
 Record a changed or newly made decision here, with its date and issue, in the same commit.
 
