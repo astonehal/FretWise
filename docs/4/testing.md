@@ -26,6 +26,7 @@ All tests are in `e2e/library.spec.ts` (`issue 4 ...`). "Pass" means the dev ser
 | 18 | Reload and nav link; latest of two tracks; awkward names | F5, Practice link | Pass |
 | 19 | No track, by address and by nav link | Practice with nothing selected | Pass |
 | 20 | Missing and broken sidecar, missing track, folder, wrong case, hidden file, `..`, backslashes, bad encoding | Type or bookmark an address | Pass |
+| 12 | Added in review: focus goes to the heading when an unknown folder removes "Up one level" or "Root" | Rename a folder on disk, then press Enter on "Up one level" | Pass |
 | 21 | Raw traversal requests with a positive control | Not reachable from the UI; sent with `node:http` | Pass |
 | Speed | 200 tracks | Open a large folder | Pass, 251-891 ms (limit 2 s) |
 
@@ -41,7 +42,7 @@ Stand-ins:
 
 ## Human verification
 
-The user tried the app in the browser on 2026-12-24, on the code of commit `9ccc52f`, and said: "Ok all looking very good". `src/`, `server/` and `vite.config.ts` have not changed since.
+The user tried the app in the browser on 2026-12-24, on the code of commit `9ccc52f`, and said: "Ok all looking very good". `src/`, `server/` and `vite.config.ts` had not changed at the time of testing. Code review later changed them (see `review.md`); the user has not tried those changes.
 
 ## Gaps
 
@@ -49,6 +50,9 @@ The user tried the app in the browser on 2026-12-24, on the code of commit `9ccc
 - AC21 covers the track endpoint only, as the design scopes it. What Vite's dev server serves from the project under its own rules is unchanged and untested.
 - The six tests added in this phase passed on first run and were not run against deliberately broken code.
 - Not tried: whether cloud-only files (for example OneDrive) would be skipped as shortcuts if `tracks/` were a junction to a synced folder.
+
+- Added in review: a listing that cannot be serialised gives the AC11 error state. It has a server test only, since no realistic folder reaches it.
+- The `.gitignore` change for a symlinked `tracks` was checked by hand, with a plain file standing in for a symlink.
 
 ## Verification
 
