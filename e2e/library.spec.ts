@@ -1,4 +1,4 @@
-import { mkdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { mkdirSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
@@ -431,6 +431,22 @@ test('issue 4 AC12: an unknown folder says so and offers the root', async ({ pag
     await expect(page).toHaveURL(rootAddress);
     await expect(link(page, folder.name)).toBeVisible();
   }
+});
+
+test('issue 4 AC12: Enter on "Up one level" to a renamed folder focuses the heading', async ({
+  page,
+}, testInfo) => {
+  const folder = trackFolder(testInfo);
+  folder.mkdir('a/b');
+  await page.goto(libraryUrl(`${folder.name}/a/b`));
+  await expect(emptyState(page)).toBeVisible();
+  renameSync(path.join(folder.dir, 'a'), path.join(folder.dir, 'renamed'));
+
+  await tabTo(page, link(page, 'Up one level'));
+  await page.keyboard.press('Enter');
+
+  await expect(page.getByText('This folder does not exist.')).toBeVisible();
+  await expect(heading(page)).toBeFocused();
 });
 
 test('issue 4 AC17: the Library nav link returns to the folder, the logo to the root', async ({

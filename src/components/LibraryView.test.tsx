@@ -373,6 +373,45 @@ test('issue 4 AC11: "Try again" leaves focus on the view heading', async () => {
   expect(document.activeElement).toBe(heading);
 });
 
+test.each(['Up one level', 'Root'])(
+  'issue 4 AC12: focus moves to the heading when "%s" goes with an unknown folder',
+  async (name) => {
+    show('/library?folder=a/b/c');
+    await act(async () => latest().reply(folderOf('a/b/c')));
+    // Still loading the next folder, the controls can be focused.
+    go('/library?folder=a/b');
+    link(name)!.focus();
+    expect(document.activeElement).toBe(link(name));
+
+    await act(async () => latest().reply({ status: 'not-found', root: 'tracks' }));
+
+    expect(link(name)).toBeNull();
+    expect(document.activeElement).toBe(screen.getByRole('heading', { level: 2 }));
+  },
+);
+
+test('issue 4 AC12: an unknown folder leaves focus alone if no control of it had it', async () => {
+  show('/library?folder=a');
+
+  await act(async () => latest().reply({ status: 'not-found', root: 'tracks' }));
+
+  expect(document.activeElement).toBe(document.body);
+});
+
+test.each([
+  ['an error', (request: Request) => request.fail()],
+  ['a missing track folder', (request: Request) => request.reply({ status: 'no-root', root: 't' })],
+])('issue 4 AC11: %s keeps the focused "Up one level" in place', async (_, settle) => {
+  show('/library?folder=a/b');
+  link('Up one level')!.focus();
+  const focused = document.activeElement;
+
+  await act(async () => settle(latest()));
+
+  expect(loading()).toBeNull();
+  expect(document.activeElement).toBe(focused);
+});
+
 test('issue 4 AC9: unmounting aborts the request', () => {
   const { unmount } = show();
   const request = latest();

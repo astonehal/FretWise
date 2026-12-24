@@ -20,6 +20,18 @@ export function LibraryView() {
   );
 }
 
+/**
+ * A ref for controls that a state change can remove while the address stays the same, which
+ * useHeadingFocus does not see. If they hold focus when they go, it moves to the view heading.
+ */
+function keepFocusInView(controls: HTMLElement) {
+  return () => {
+    if (controls.contains(document.activeElement)) {
+      controls.closest('section')?.querySelector('h2')?.focus();
+    }
+  };
+}
+
 /** Not a <nav>: the page has one navigation landmark, the main one. */
 function FolderBar({ folder, canGoUp }: { folder: string; canGoUp: boolean }) {
   return (
@@ -27,7 +39,7 @@ function FolderBar({ folder, canGoUp }: { folder: string; canGoUp: boolean }) {
       <span className="folder-path">{folder}</span>
       {/* A folder that does not exist offers only the root, below its message. */}
       {canGoUp && (
-        <span className="folder-actions">
+        <span className="folder-actions" ref={keepFocusInView}>
           <Link to={libraryUrl(parentFolder(folder))} className="chip">
             <UpIcon />
             Up one level
