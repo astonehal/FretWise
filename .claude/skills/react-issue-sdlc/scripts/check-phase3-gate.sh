@@ -19,10 +19,10 @@ if grep -qE '^\|.*\|[[:space:]]*open\b[^|]*\|[[:space:]]*$' <(tr -d '\r' < "$imp
   echo "(b) open decision or finding in implementation.md"; rc=1
 fi
 
-# (c) no leftover diagnostics or focused/skipped tests
+# (c) no leftover diagnostics, focused tests or unconditional skips
 dirs=""; for d in src e2e; do [ -d "$d" ] && dirs="$dirs $d"; done
 if [ -n "$dirs" ]; then
-  hits=$(grep -rnE "DIAG-$n\b|\b(describe|it|test)\.(only|skip)\(" $dirs | head -20)
+  hits=$(grep -rnE "DIAG-$n\b|\b(describe|it|test)\.(only\(|skip\(['\"\`)])" $dirs | head -20)
   [ -n "$hits" ] && { echo "$hits" | sed 's/^/(c) /'; rc=1; }
 fi
 

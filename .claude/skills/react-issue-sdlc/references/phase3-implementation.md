@@ -22,17 +22,23 @@ own commit first. Before issue #1 there is nothing to verify.
 4. A blocker or a wrong design assumption: amend (see phase 2) before building further on it.
 5. Before the gate:
    - `bash .claude/skills/react-issue-sdlc/scripts/verify.sh` on a clean tree, all `exit=0`.
-   - `bash .claude/skills/react-issue-sdlc/scripts/check-phase3-gate.sh <n>` prints nothing.
-   - Write `implementation.md`, commit, `git push -u origin issue-<n>`, run the gate.
+   - Write `implementation.md` with those results and commit it.
+   - `bash .claude/skills/react-issue-sdlc/scripts/check-phase3-gate.sh <n>` prints nothing (it needs
+     the committed doc).
+   - `git push -u origin issue-<n>`, run the gate.
 
-## TDD contract (every claude-code task)
+## TDD contract (every claude-code task that changes code)
+
+A documentation-only task needs no failing test; say so in its Notes.
 
 1. Write the failing test. Name it `issue <n> AC<k>: <behaviour>`.
 2. See it fail by assertion, not by a missing import: stub the new API with a wrong result first.
 3. Write the minimum code to pass, then refactor with tests green.
 4. A test of "nothing happens" needs a positive control proving the action would otherwise have
    an effect.
-5. Run `verify.sh --no-e2e`; when every check passes, commit with the test:
+5. Write expected values out from the AC or a cited source. Do not take them from the code's own
+   constants, or only compare two copies of the same rule.
+6. Run `verify.sh --no-e2e`; when every check passes, commit with the test:
    `feat(issue-<n>): T<k> <summary>`. Review fixes use the phase 5 message.
 
 Only the user can relax this cadence; record it if they do.
