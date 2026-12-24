@@ -65,4 +65,4 @@ RESULT commit=bfca0a7 dirty=0
 
 The 12 skips are the issue #3 sidecar-loader tests on the built app.
 
-## Status: DRAFT
+## Status: APPROVED
