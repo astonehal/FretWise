@@ -64,7 +64,15 @@ function Contents({
           <p role="alert" className="message">
             The track list could not be loaded.
           </p>
-          <button type="button" className="button" onClick={retry}>
+          <button
+            type="button"
+            className="button"
+            onClick={(event) => {
+              // The button goes away with the error, so focus moves to the view heading first.
+              event.currentTarget.closest('section')?.querySelector('h2')?.focus();
+              retry();
+            }}
+          >
             Try again
           </button>
         </>

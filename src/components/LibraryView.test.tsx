@@ -359,6 +359,20 @@ test.each([
   expect(rows('Tracks')).toHaveLength(1);
 });
 
+test('issue 4 AC11: "Try again" leaves focus on the view heading', async () => {
+  show();
+  await act(async () => latest().fail());
+  const button = screen.getByRole('button', { name: 'Try again' });
+  const heading = screen.getByRole('heading', { level: 2, name: 'Library' });
+  button.focus();
+
+  fireEvent.click(button);
+
+  expect(document.activeElement).toBe(heading);
+  await act(async () => latest().reply(folderOf('', { files: [audio('a.mp3')] })));
+  expect(document.activeElement).toBe(heading);
+});
+
 test('issue 4 AC9: unmounting aborts the request', () => {
   const { unmount } = show();
   const request = latest();
