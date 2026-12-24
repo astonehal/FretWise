@@ -51,4 +51,4 @@ RESULT commit=9ccc52f dirty=0
 
 The 12 skips are the issue #3 sidecar-loader browser tests on the built app. 200 tracks listed in 237-953 ms (limit 2 s).
 
-## Status: DRAFT
+## Status: APPROVED
