@@ -209,6 +209,8 @@ button.button {
 
 /* Long names and paths break anywhere rather than widen the page. */
 .message,
+.track-name,
+.track-problem,
 .folder-path,
 .rows {
   overflow-wrap: anywhere;
@@ -346,4 +348,44 @@ a.row:hover {
   min-width: 0;
   color: var(--text-muted);
   font-size: 0.85rem;
+}
+
+.track-name {
+  margin: 1.25rem 0 0;
+  font-size: 1.35rem;
+}
+
+.track-facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1.25rem 0 0;
+}
+
+.track-facts div {
+  min-width: 9rem;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--bg);
+}
+
+.track-facts dt {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.track-facts dd {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.track-problem {
+  margin-top: 0.75rem;
+}
+
+.panel .track-problem p {
+  font-size: 0.9rem;
 }

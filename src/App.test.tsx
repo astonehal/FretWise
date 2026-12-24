@@ -440,3 +440,24 @@ test('issue 4 AC5: focus moves to the heading when a folder link removes itself'
   expect(document.activeElement).toBe(viewHeading('Library'));
   await screen.findByText(/No tracks here yet/);
 });
+
+test('issue 4 AC18: a reloaded Practice address shows its track', async () => {
+  vi.stubGlobal('fetch', async () =>
+    Response.json({
+      status: 'ok',
+      root: 'tracks',
+      folder: '',
+      folders: [],
+      files: [
+        { name: 'song.mp3', size: 1 },
+        { name: 'song.json', size: 60, text: '{"key":{"tonic":"D","mode":"minor"},"tempo":61}' },
+      ],
+    }),
+  );
+
+  // A reload starts the app afresh at this address.
+  renderAt('/practice?track=song.mp3');
+
+  expect(await screen.findByText('61 BPM')).not.toBeNull();
+  expect(screen.queryByText('D minor')).not.toBeNull();
+});
