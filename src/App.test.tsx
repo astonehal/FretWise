@@ -6,10 +6,13 @@ import { navigate } from './components/navigation';
 
 beforeEach(() => {
   history.replaceState(null, '', '/');
+  // The Library asks for its listing; left unanswered, it stays loading.
+  vi.stubGlobal('fetch', () => new Promise<Response>(() => {}));
 });
 
 afterEach(() => {
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
 
 function renderApp() {
@@ -206,7 +209,17 @@ test('issue 2 AC7: unmounting removes the address listeners', () => {
   expect(new Set(listeners.map(([type]) => type))).toEqual(
     new Set(['popstate', 'offtab:navigate']),
   );
-  expect(watched(removed.mock.calls)).toEqual(listeners.map(([type, fn]) => [type, fn]));
+  // Each added listener is removed once. The view and the app both listen, and React does not
+  // promise to clean them up in the order it set them up.
+  const ids = new Map<unknown, number>();
+  const tally = (calls: unknown[][]) =>
+    calls
+      .map(([type, fn]) => {
+        if (!ids.has(fn)) ids.set(fn, ids.size);
+        return `${String(type)} ${ids.get(fn)}`;
+      })
+      .sort();
+  expect(tally(watched(removed.mock.calls))).toEqual(tally(listeners));
 });
 
 test.each(['/practice', '/review', '/nope'])(
@@ -412,4 +425,18 @@ test('issue 4 AC7: a change of folder alone moves dropped focus to the heading',
   viewHeading('Library').blur();
   go('/library/?folder=a');
   expect(document.activeElement).toBe(document.body);
+});
+
+test('issue 4 AC5: focus moves to the heading when a folder link removes itself', async () => {
+  vi.stubGlobal('fetch', async (url: string) => {
+    const folder = new URL(url, 'http://localhost').searchParams.get('folder') ?? '';
+    const folders = folder === '' ? ['Blues'] : [];
+    return Response.json({ status: 'ok', root: 'tracks', folder, folders, files: [] });
+  });
+  renderAt('/library');
+
+  activate(await screen.findByRole('link', { name: 'Blues' }));
+
+  expect(document.activeElement).toBe(viewHeading('Library'));
+  await screen.findByText(/No tracks here yet/);
 });
