@@ -19,12 +19,12 @@ const test = base.extend<{ failOnErrors: void }>({
   ],
 });
 
-// The app has no screen that loads sidecars yet, so the test adds a file input of its own and calls
-// the module on the File objects the browser creates for it.
+// The app reads sidecars from its track listing (see library.spec.ts). These tests call the loader
+// itself on File objects, so they add a file input of their own and import the module's source.
 test.beforeEach(async ({ page }, testInfo) => {
   test.skip(
     testInfo.project.name !== 'chromium-dev',
-    'nothing in the app imports the sidecar loader, so the built app does not contain it',
+    'imports the loader source from the dev server, which the built app does not serve',
   );
   await page.goto('/');
   await page.evaluate(() => {
