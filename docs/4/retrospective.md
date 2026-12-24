@@ -16,14 +16,14 @@ Paths are inside `.claude/skills/react-issue-sdlc/` unless they start with `.cla
 
 | # | File | Change | Rationale | Disposition |
 |---|------|--------|-----------|-------------|
-| 1 | `references/phase1-requirements.md`, `.claude/agents/react-requirements-analyst.md` | If most criteria depend on a choice the user has not made (where data lives, how the app reaches files or devices), ask that one question before writing criteria | Avoids rewriting them | proposed |
-| 2 | `SKILL.md` Step 3 | An approval that also asks for changes counts as "Change something"; gate again listing only what changed or is unseen | No rule exists | proposed |
-| 3 | `references/project.md`, `references/phase5-review.md` | Persistence: no remote server, but the app's own Vite server may read local files; the review check allows calls to it | Out of date and contradicts the new endpoint | proposed |
-| 4 | `references/phase3-implementation.md` | A human-task message shows the content of any text file the user must create or copy | The user had to ask | proposed |
-| 5 | `.claude/agents/react-tdd-implementer.md` | May make a small fix outside the listed files for a failure or warning its own change caused, in its own commit and reported; not when sharing a parallel wave | Resolves the conflict with the phase 3 fix rules | proposed |
+| 1 | `references/phase1-requirements.md`, `.claude/agents/react-requirements-analyst.md` | If most criteria depend on a choice the user has not made (where data lives, how the app reaches files or devices), ask that one question before writing criteria | Avoids rewriting them | applied |
+| 2 | `SKILL.md` Step 3 | An approval that also asks for changes counts as "Change something"; gate again listing only what changed or is unseen | No rule exists | applied |
+| 3 | `references/project.md`, `references/phase5-review.md` | Persistence: no remote server, but the app's own Vite server may read local files; the review check allows calls to it | Out of date and contradicts the new endpoint | applied |
+| 4 | `references/phase3-implementation.md` | A human-task message shows the content of any text file the user must create or copy | The user had to ask | applied |
+| 5 | `.claude/agents/react-tdd-implementer.md` | May make a small fix outside the listed files for a failure or warning its own change caused, in its own commit and reported; not when sharing a parallel wave | Resolves the conflict with the phase 3 fix rules | applied |
 
 ## Skill changes applied
 
-None yet.
+All five proposals, as described above, on 2026-12-24.
 
-## Status: DRAFT
+## Status: APPROVED
