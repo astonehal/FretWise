@@ -88,6 +88,8 @@ Write the doc with a closing `## Status: DRAFT` line, commit it
   opens the PR), then go straight back to Step 1 in the same turn.
 - **I edited the file, use it**: re-read it, keep the edits, and present the gate again.
 - **Change something**: free text. Redo the same phase with that feedback.
+- **An approval that also asks for changes** counts as "Change something". Gate again, listing
+  only what changed and any choice the user has not seen.
 
 Never advance without approval. A turn ends only at a gate, a pause request, a task that needs
 the user, or after Phase 6 is approved.

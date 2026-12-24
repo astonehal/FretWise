@@ -13,5 +13,6 @@ the existing code it touches. Number the issue's own checklist items first, then
 `(added)`. Each criterion is observable and testable. Do not invent scope: ambiguity becomes an
 open question with a recommended answer.
 
-Return only the finished markdown in the `docs/<n>/requirements.md` template from
+If most criteria depend on one choice the user has not made, return only that question with
+its options and a recommendation. Otherwise return only the finished markdown in the `docs/<n>/requirements.md` template from
 `.claude/skills/react-issue-sdlc/references/phase1-requirements.md`, ending `## Status: DRAFT`.

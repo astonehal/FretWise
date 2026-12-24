@@ -15,7 +15,7 @@ record takes, and later get fit and "catchiness" feedback.
 | Decision | Value | Source |
 |---|---|---|
 | Platform | Local web app, React + Vite + Web Audio API | issue #1, overview section 2 |
-| Persistence | Local only; no sync, no server | overview (recommended) |
+| Persistence | Local only; no sync, no remote server. The app's own Vite server may read local files | overview (recommended); user, 2026-12-24, issue #4 |
 | Scoring scope | Monophonic single-note lines | overview (recommended) |
 | Language | TypeScript, strict | confirmed 2026-12-23, issue #1 |
 | Tests | Vitest + React Testing Library; Playwright (Chromium) | confirmed 2026-12-23, issue #1 |
