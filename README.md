@@ -67,4 +67,4 @@ changes. A track without a valid one is listed with the reason and cannot be ope
 ## Audio files
 
 This repository is public. Do not commit backing tracks or recorded takes; `.gitignore` excludes
-`/tracks/`, `/takes/` and common audio formats.
+`/tracks`, `/takes` and common audio formats.

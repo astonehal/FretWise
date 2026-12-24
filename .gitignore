@@ -6,8 +6,8 @@ playwright-report/
 *.log
 .env*
 .claude/settings.local.json
-/tracks/
-/takes/
+/tracks
+/takes
 *.mp3
 *.wav
 *.flac
