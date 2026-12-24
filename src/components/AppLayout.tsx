@@ -9,7 +9,16 @@ const NAV_ICONS: Record<ViewId, ComponentType> = {
   review: ReviewIcon,
 };
 
-export function AppLayout({ route, children }: { route: Route; children: ReactNode }) {
+export function AppLayout({
+  route,
+  links,
+  children,
+}: {
+  route: Route;
+  /** Where each nav link goes; the Library and Practice ones include what was last shown. */
+  links: Record<ViewId, string>;
+  children: ReactNode;
+}) {
   return (
     <>
       <header className="topbar">
@@ -24,7 +33,7 @@ export function AppLayout({ route, children }: { route: Route; children: ReactNo
             {VIEWS.map((view) => {
               const NavIcon = NAV_ICONS[view.id];
               return (
-                <Link key={view.id} to={view.path} current={view.id === route}>
+                <Link key={view.id} to={links[view.id]} current={view.id === route}>
                   <NavIcon />
                   {view.label}
                 </Link>
