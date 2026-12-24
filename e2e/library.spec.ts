@@ -635,3 +635,202 @@ test('issue 4 AC2 AC4 AC5 AC13: long names and messages do not widen the page', 
   expect(await overflow()).toBe(0);
   await page.screenshot({ path: testInfo.outputPath('practice.png'), fullPage: true });
 });
+
+test('issue 4 AC1 AC3 AC5 AC7 AC18: awkward names survive opening, reload and Back', async ({
+  page,
+}, testInfo) => {
+  const folder = trackFolder(testInfo);
+  const sub = "It's 100% #1 & more + %41 = [x]; ünï 日本";
+  const first = "Rock 'n' roll %20 +1 #2 & co = é 🎸.MP3";
+  const second = 'a%2Fb 50% off.Flac';
+  folder.write(`${sub}/${first}`);
+  folder.write(
+    `${sub}/Rock 'n' roll %20 +1 #2 & co = é 🎸.json`,
+    sidecar('Eb', 'minor', 88, { title: 'Ünï "quoted" <b> & more' }),
+  );
+  folder.write(`${sub}/${second}`);
+  folder.write(`${sub}/a%2Fb 50% off.json`, sidecar('G', 'major', 204));
+  await page.goto(libraryUrl(folder.name));
+
+  await link(page, sub).click();
+  await expect(trackRows(page)).toHaveCount(2);
+  await expect(page.getByText(`${folder.name}/${sub}`, { exact: true })).toBeVisible();
+  await page.reload();
+  await expect(trackRows(page)).toHaveCount(2);
+
+  for (const [file, name, key, tempo] of [
+    [first, 'Ünï "quoted" <b> & more', 'Eb minor', '88 BPM'],
+    [second, 'a%2Fb 50% off', 'G major', '204 BPM'],
+  ]) {
+    await row(page, file).getByRole('link').click();
+    await expect(page).toHaveURL(practiceUrl(`${folder.name}/${sub}/${file}`));
+    await expectPractice(page, name, key, tempo);
+    await page.reload();
+    await expectPractice(page, name, key, tempo);
+    await page.goBack();
+    await expect(page).toHaveURL(libraryUrl(`${folder.name}/${sub}`));
+    await expect(trackRows(page)).toHaveCount(2);
+  }
+});
+
+test('issue 4 AC4: three problems show in full, a fourth is counted, and too large is an error', async ({
+  page,
+}, testInfo) => {
+  const folder = trackFolder(testInfo);
+  const three = { version: 2, key: { tonic: 'H', mode: 'major' }, tempo: 1 };
+  folder.write('three.mp3');
+  folder.write('three.json', JSON.stringify(three));
+  folder.write('four.mp3');
+  folder.write('four.json', JSON.stringify({ ...three, extra: true }));
+  folder.write('huge.mp3');
+  folder.write('huge.json', sidecar('A', 'major', 96) + ' '.repeat(1_048_576));
+  folder.write('fine.mp3');
+  folder.write('fine.json', sidecar('A', 'major', 96));
+  await page.goto(libraryUrl(folder.name));
+  await expect(trackRows(page)).toHaveCount(4);
+
+  const problems = (file: string) =>
+    row(page, file).getByText(new RegExp(`^${file.replace('.mp3', '')}\\.json: `));
+  await expect(problems('three.mp3')).toHaveCount(3);
+  await expect(row(page, 'three.mp3').getByText(/more$/)).toHaveCount(0);
+  await expect(problems('four.mp3')).toHaveCount(3);
+  await expect(row(page, 'four.mp3').getByText('and 1 more', { exact: true })).toBeVisible();
+  await expect(problems('huge.mp3')).toHaveText(/too large/);
+  for (const file of ['three.mp3', 'four.mp3', 'huge.mp3']) {
+    await expect(row(page, file).getByText('Error', { exact: true })).toBeVisible();
+    await expect(row(page, file)).not.toContainText(/BPM|major/);
+    await expect(row(page, file).getByRole('link')).toHaveCount(0);
+  }
+  await expect(row(page, 'fine.mp3').getByRole('link')).toContainText('96 BPM');
+});
+
+test('issue 4 AC16: tracks with the same name are ordered by file name, by number', async ({
+  page,
+}, testInfo) => {
+  const folder = trackFolder(testInfo);
+  for (const [file, title] of [
+    ['zero', 'same'],
+    ['take10', 'Same'],
+    ['take2', 'SAME'],
+  ]) {
+    folder.write(`${file}.mp3`);
+    folder.write(`${file}.json`, sidecar('A', 'major', 96, { title }));
+  }
+
+  await page.goto(libraryUrl(folder.name));
+
+  await expect(trackRows(page)).toHaveText([/take2\.mp3/, /take10\.mp3/, /zero\.mp3/]);
+});
+
+test('issue 4 AC17 AC18 AC19: the nav links return to the latest folder and track until a reload', async ({
+  page,
+}, testInfo) => {
+  const folder = trackFolder(testInfo);
+  folder.write('one/a.mp3');
+  folder.write('one/a.json', sidecar('A', 'major', 90));
+  folder.write('two/deeper/b.mp3');
+  folder.write('two/deeper/b.json', sidecar('B', 'minor', 150));
+  await page.goto(libraryUrl(folder.name));
+
+  // Nothing selected yet: the nav link says so.
+  await navLink(page, 'Practice').click();
+  await expect(page.getByText('No track is selected.')).toBeVisible();
+  await navLink(page, 'Library').click();
+
+  await link(page, 'one').click();
+  await row(page, 'a.mp3').getByRole('link').click();
+  await expectPractice(page, 'a', 'A major', '90 BPM');
+  await navLink(page, 'Library').click();
+  await expect(page).toHaveURL(libraryUrl(`${folder.name}/one`));
+
+  await link(page, 'Up one level').click();
+  await link(page, 'two').click();
+  await link(page, 'deeper').click();
+  await row(page, 'b.mp3').getByRole('link').click();
+  await expectPractice(page, 'b', 'B minor', '150 BPM');
+  await navLink(page, 'Review').click();
+  await tabTo(page, navLink(page, 'Library'));
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(libraryUrl(`${folder.name}/two/deeper`));
+  await expect(trackRows(page)).toHaveText([/b\.mp3/]);
+  await navLink(page, 'Practice').click();
+  await expect(page).toHaveURL(practiceUrl(`${folder.name}/two/deeper/b.mp3`));
+  await expectPractice(page, 'b', 'B minor', '150 BPM');
+
+  await navLink(page, 'Review').click();
+  await mark(page);
+  await page.reload();
+  expect(await readMark(page)).toBeUndefined();
+  await navLink(page, 'Practice').click();
+  await expect(page).toHaveURL(/\/practice$/);
+  await expect(page.getByText('No track is selected.')).toBeVisible();
+});
+
+test('issue 4 AC5 AC7: a late reply for a folder already left is ignored', async ({
+  page,
+}, testInfo) => {
+  const folder = trackFolder(testInfo);
+  folder.write('slow/from-slow.mp3');
+  folder.write('here.mp3');
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  let asked = false;
+  await page.route(
+    (url) => url.searchParams.get('folder') === `${folder.name}/slow`,
+    async (route) => {
+      asked = true;
+      await held;
+      // The page has given the request up by now.
+      await route.continue().catch(() => {});
+    },
+  );
+  await page.goto(libraryUrl(folder.name));
+
+  await link(page, 'slow').click();
+  await expect(page.getByRole('status')).toBeVisible();
+  await expect.poll(() => asked).toBe(true);
+  await link(page, 'Up one level').click();
+  await expect(trackRows(page)).toHaveText([/here\.mp3/]);
+  release();
+  // A later round trip for the same folder: the held reply has had its chance to arrive.
+  await page.evaluate(
+    (slow) => fetch(`/api/tracks?${new URLSearchParams({ folder: slow })}`).then((r) => r.text()),
+    `${folder.name}/slow`,
+  );
+
+  await expect(page).toHaveURL(libraryUrl(folder.name));
+  await expect(trackRows(page)).toHaveText([/here\.mp3/]);
+});
+
+test('issue 4 AC20: an odd Practice address says the track could not be found', async ({
+  page,
+}, testInfo) => {
+  const folder = trackFolder(testInfo);
+  folder.write('sub/t.mp3');
+  folder.write('sub/t.json', sidecar('C', 'major', 100));
+  folder.write('sub/.hidden.mp3');
+  folder.write('sub/.hidden.json', sidecar('C', 'major', 100));
+  // Positive control: the real address opens.
+  await page.goto(practiceUrl(`${folder.name}/sub/t.mp3`));
+  await expectPractice(page, 't', 'C major', '100 BPM');
+
+  for (const track of [
+    `${folder.name}/sub`,
+    `${folder.name}/sub/`,
+    `${folder.name}/sub/T.mp3`,
+    `${folder.name}/sub/t`,
+    `${folder.name}/sub/t.json`,
+    `${folder.name}/sub/.hidden.mp3`,
+    `${folder.name}/sub/../sub/t.mp3`,
+    `${folder.name}\\sub\\t.mp3`,
+  ]) {
+    await page.goto(practiceUrl(track));
+    await expect(page.getByText(`The track ${track} could not be found.`)).toBeVisible();
+    await expect(page.getByText(/BPM|Playback/)).toHaveCount(0);
+    await expect(link(page, 'Go to the Library')).toBeVisible();
+  }
+
+  // Broken percent-encoding, as from a cut-off copy of an address.
+  await page.goto('/practice?track=%E0%A4%A');
+  await expect(page.getByText(/could not be found/)).toBeVisible();
+});
