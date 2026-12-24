@@ -1,10 +1,10 @@
 import type { Dirent } from 'node:fs';
 import { lstat, readdir, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
-import { MAX_SIDECAR_BYTES } from '../src/data/sidecarLoader';
-import { isAudioName, type ListedFile, type TrackListing } from '../src/lib/library';
-import { sidecarNameFor } from '../src/lib/sidecar';
-import { isSafeSegment } from '../src/lib/trackPath';
+import { MAX_SIDECAR_BYTES } from '../src/data/sidecarLoader.ts';
+import { isAudioName, type ListedFile, type TrackListing } from '../src/lib/library.ts';
+import { sidecarNameFor } from '../src/lib/sidecar.ts';
+import { isSafeSegment } from '../src/lib/trackPath.ts';
 
 const errorCode = (error: unknown) => (error as NodeJS.ErrnoException).code ?? 'unknown error';
 

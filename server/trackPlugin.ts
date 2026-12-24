@@ -1,7 +1,7 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import path from 'node:path';
 import type { Connect, Logger, Plugin } from 'vite';
-import { readListing } from './trackLibrary';
+import { readListing } from './trackLibrary.ts';
 
 const ENDPOINT = '/api/tracks';
 const DEFAULT_DIR = 'tracks';
