@@ -69,4 +69,4 @@ Decided details:
 
 None.
 
-## Status: DRAFT
+## Status: APPROVED
