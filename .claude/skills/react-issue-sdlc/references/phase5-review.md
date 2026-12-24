@@ -46,7 +46,8 @@ clean, then a PR.
   no network calls in a local app, nothing secret or unlicensed committed.
 - Accessibility: keyboard reachable, labelled controls, colour not the only signal (fretboard
   note roles).
-- Tests: not vacuous or over-mocked; no `.only` or `.skip`; negative tests have positive controls.
+- Tests: not vacuous or over-mocked; no `.only` or unconditional `.skip`; a conditional skip
+  states its reason; negative tests have positive controls.
 - A clean checkout builds: `package.json` and lockfile committed together.
 
 ## Template

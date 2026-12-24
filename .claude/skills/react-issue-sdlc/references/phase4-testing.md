@@ -1,6 +1,7 @@
 # Phase 4: Testing
 
-Goal: show the whole feature meets every AC in a real browser, beyond Phase 3's unit tests.
+Goal: show the whole feature meets every AC in a real browser wherever the browser can affect the
+result.
 
 ## Procedure
 
@@ -18,10 +19,19 @@ Goal: show the whole feature meets every AC in a real browser, beyond Phase 3's 
 5. For visual ACs, capture screenshots and open them yourself before claiming a pass.
 6. Write `testing.md`, commit, push, run the gate.
 
+## Issues with no UI
+
+- Pure logic with no browser API: no new specs. Map each AC to its unit test in `testing.md`, and
+  run `verify.sh`.
+- Code that uses a browser API (files, storage, audio): test the browser-dependent ACs and edge
+  cases in Chromium by importing the module from the dev server. If the app does not import it
+  yet, skip the built-app project with a stated reason.
+- List under Gaps what no user action reaches, and which issue will connect it.
+
 ## Browser facts
 
-- Every spec runs against both the dev server and the built app (`vite build` + `vite preview`),
-  the two projects in `playwright.config.ts`. Keep both, so dev-only behaviour cannot hide a
+- Except as above, every spec runs against both the dev server and the built app
+  (`vite build` + `vite preview`), the two projects in `playwright.config.ts`. Keep both, so dev-only behaviour cannot hide a
   broken build.
 - Microphone: Chromium flags `--use-fake-ui-for-media-stream`,
   `--use-fake-device-for-media-stream` and `--use-file-for-fake-audio-capture=<fixture.wav>`,

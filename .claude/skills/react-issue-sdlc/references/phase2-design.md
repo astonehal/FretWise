@@ -46,6 +46,8 @@ tasks:
 
 ## Design rules
 
+- A stated edge-case behaviour of a browser API was run in Chromium (Node and jsdom can differ),
+  or is marked "not checked" for Phase 4 to test.
 - `human` is only for what needs the user: hearing audio, playing a guitar, judging looks or
   feel, a real microphone, or an open decision. Deciding is not executing: once decided, the
   work is `claude-code`.

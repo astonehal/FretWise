@@ -44,7 +44,8 @@ the PR from `gh pr list --head issue-<n> --state all`.
 Run Step 1.5 **before** trusting this output on a resume: the docs live on the issue branch.
 Trust the files on disk over anything remembered; the user may have edited them.
 
-If `docs/<n>/pause-state.md` exists, do its `## Resume here` steps in order before new work.
+If `docs/<n>/pause-state.md` exists, do its `## Resume here` steps in order before new
+work, and delete the file in the first commit after they are done (git keeps it).
 
 ## Step 1.5: The issue's working branch
 
@@ -144,6 +145,6 @@ the project without that last flag).
 ## Pausing
 
 "Pause" means stop all spending. Ask whether running subagents should finish or stop. If the
-pause is mid-phase, write `docs/<n>/pause-state.md` with an ordered `## Resume here` section
-(open failures, current theory, next step), move the previous one under `## History`, commit,
-and stop your background processes.
+pause is mid-phase, or the user asks for a record, write `docs/<n>/pause-state.md` with an
+ordered `## Resume here` section (open failures, current theory, next step), commit, and stop
+your background processes.
