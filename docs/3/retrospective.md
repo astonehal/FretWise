@@ -18,13 +18,13 @@ Paths are inside `.claude/skills/react-issue-sdlc/`.
 
 | # | File | Change | Rationale | Disposition |
 |---|------|--------|-----------|-------------|
-| 1 | `scripts/check-phase3-gate.sh`, `references/phase5-review.md` | Flag `.only(` and unconditional `.skip`, but not a conditional `test.skip(condition, reason)` | blocks every later Phase 3 gate | proposed |
-| 2 | `references/phase3-implementation.md` | Step 5: verify, write and commit the doc, then run the gate script | the listed order cannot work | proposed |
-| 3 | `references/phase4-testing.md` | Say how to test an issue with no UI | the next logic issues have none | proposed |
-| 4 | `references/phase2-design.md` | Run browser edge cases in Chromium, or mark them "not checked" | wrong UTF-16 claim; audio and microphone work depends on such claims | proposed |
-| 5 | `references/phase3-implementation.md` | Tests write expected values out from the AC | F1; scale and chord tables carry the same risk | proposed |
-| 6 | `references/phase3-implementation.md` | Exempt documentation-only tasks from the test-first contract | avoids a recorded exception each time | proposed |
-| 7 | `SKILL.md` | Delete `pause-state.md` after resuming; drop the `## History` rule | matches what both issues did | proposed |
+| 1 | `scripts/check-phase3-gate.sh`, `references/phase5-review.md` | Flag `.only(` and unconditional `.skip`, but not a conditional `test.skip(condition, reason)` | blocks every later Phase 3 gate | applied |
+| 2 | `references/phase3-implementation.md` | Step 5: verify, write and commit the doc, then run the gate script | the listed order cannot work | applied |
+| 3 | `references/phase4-testing.md` | Say how to test an issue with no UI | the next logic issues have none | applied |
+| 4 | `references/phase2-design.md` | Run browser edge cases in Chromium, or mark them "not checked" | wrong UTF-16 claim; audio and microphone work depends on such claims | applied |
+| 5 | `references/phase3-implementation.md` | Tests write expected values out from the AC | F1; scale and chord tables carry the same risk | applied |
+| 6 | `references/phase3-implementation.md` | Exempt documentation-only tasks from the test-first contract | avoids a recorded exception each time | applied |
+| 7 | `SKILL.md` | Delete `pause-state.md` after resuming; drop the `## History` rule | matches what both issues did | applied |
 
 ### Exact wording
 
@@ -75,6 +75,6 @@ In "Pausing", replace "If the pause is mid-phase, write" with "If the pause is m
 
 ## Skill changes applied
 
-None yet; waiting for the user's choice.
+All seven, chosen by the user on 2026-12-24. The gate script now passes on this branch; its new pattern flags `.only(` and unconditional skips, not the conditional one.
 
-## Status: DRAFT
+## Status: APPROVED
