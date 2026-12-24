@@ -3,6 +3,9 @@
 A sidecar is a small JSON file beside a backing track. It states the track's key and tempo and,
 optionally, when the chords change. You write it by hand.
 
+Tracks and their sidecars go in the `tracks/` folder in the repository root or in its subfolders
+(see [the README](../README.md#add-your-backing-tracks)). Refresh the page after editing a sidecar.
+
 - JSON Schema (draft-07): [`src/data/sidecar.schema.json`](../src/data/sidecar.schema.json)
 - Example: [`examples/slow-blues.json`](../examples/slow-blues.json)
 

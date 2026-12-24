@@ -43,7 +43,7 @@ clean, then a PR.
 - Performance: re-renders during playback (position updates must not re-render the whole tree),
   main-thread work that should be in a worker, bundle size of new dependencies.
 - Security and privacy: file and JSON validation, no `dangerouslySetInnerHTML` on file content,
-  no network calls in a local app, nothing secret or unlicensed committed.
+  no network calls except to the app's own local server, nothing secret or unlicensed committed.
 - Accessibility: keyboard reachable, labelled controls, colour not the only signal (fretboard
   note roles).
 - Tests: not vacuous or over-mocked; no `.only` or unconditional `.skip`; a conditional skip

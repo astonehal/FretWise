@@ -407,12 +407,18 @@ test('issue 2 AC10: all four views share one designed header, navigation and pan
 
 for (const { path } of VIEWS) {
   test(`issue 2 AC10: keyboard focus on each link of ${path} can be seen`, async ({ page }) => {
+    // An empty listing: what other specs put in the track folder must not add links here.
+    await page.route('**/api/tracks*', (route) =>
+      route.fulfill({
+        json: { status: 'ok', root: 'tracks', folder: '', folders: [], files: [] },
+      }),
+    );
     await page.goto(path);
     await appRendered(page);
     const links = page.getByRole('link');
     const count = await links.count();
-    // Logo and three nav links, plus the Library link on the not-found view.
-    expect(count).toBe(path.endsWith('nope') ? 5 : 4);
+    // Logo and three nav links, plus the Library link on the not-found and Practice views.
+    expect(count).toBe(path.endsWith('nope') || path === '/practice' ? 5 : 4);
 
     for (let index = 0; index < count; index += 1) {
       const link = links.nth(index);

@@ -11,6 +11,9 @@ Goal: restate the issue and pin down testable acceptance criteria before design 
    assumes already exists, and verify it is on the default branch (look for the code, not only
    the issue state). If it is missing, ask whether to do that issue first, or to include a
    minimal stand-in as recorded scope.
+   If the issue leaves open a choice most criteria depend on (where data lives, how the app
+   reaches files or devices), ask the user that one question, with the options, before step 3.
+   Pass the answer to the analyst.
 3. Launch `react-requirements-analyst` with the pasted issue JSON, the prerequisite findings,
    and the paths `references/project.md` and `docs/requirements-overview.md`.
 4. Write its markdown to `docs/<n>/requirements.md`, commit, run the gate.

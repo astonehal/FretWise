@@ -9,6 +9,7 @@
   --accent: #f2a93b;
   --accent-strong: #ffc163;
   --on-accent: #1d1406;
+  --danger: #ff8a7a;
   --radius: 1rem;
 }
 
@@ -119,7 +120,8 @@ nav a[aria-current='page'] {
   font-weight: 700;
 }
 
-a:focus-visible {
+a:focus-visible,
+button:focus-visible {
   outline: 3px solid var(--accent-strong);
   outline-offset: 2px;
 }
@@ -196,4 +198,194 @@ main {
 
 .button:hover {
   background: var(--accent-strong);
+}
+
+button.button {
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Long names and paths break anywhere rather than widen the page. */
+.message,
+.track-name,
+.track-problem,
+.folder-path,
+.rows {
+  overflow-wrap: anywhere;
+}
+
+.panel p.message {
+  margin-top: 1.25rem;
+}
+
+.folder-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  margin-top: 1.25rem;
+  text-align: left;
+}
+
+.folder-path {
+  min-width: 0;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.folder-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.chip:hover {
+  border-color: var(--accent);
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--bg);
+  color: var(--text);
+  text-decoration: none;
+}
+
+a.row:hover {
+  border-color: var(--accent);
+  background: var(--surface-raised);
+}
+
+.folder-row {
+  flex-wrap: nowrap;
+}
+
+.folder-row .icon {
+  color: var(--accent);
+}
+
+.row-title {
+  display: flex;
+  flex: 1 1 14rem;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.row-name {
+  min-width: 0;
+  font-weight: 600;
+}
+
+.row-file {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.row-facts {
+  display: flex;
+  gap: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The badge's words, and the dashed or coloured edge, mark a row that cannot be opened. */
+.row-missing {
+  border-style: dashed;
+}
+
+.row-error {
+  border-color: var(--danger);
+}
+
+.row-badge {
+  padding: 0.1rem 0.6rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.row-error .row-badge {
+  color: var(--danger);
+}
+
+.row-problem {
+  display: flex;
+  flex-basis: 100%;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.track-name {
+  margin: 1.25rem 0 0;
+  font-size: 1.35rem;
+}
+
+.track-facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1.25rem 0 0;
+}
+
+.track-facts div {
+  min-width: 9rem;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--bg);
+}
+
+.track-facts dt {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.track-facts dd {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.track-problem {
+  margin-top: 0.75rem;
+}
+
+.panel .track-problem p {
+  font-size: 0.9rem;
 }

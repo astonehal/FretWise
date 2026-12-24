@@ -1,4 +1,4 @@
-import { parseSidecarText, sidecarNameFor, type SidecarResult } from '../lib/sidecar';
+import { parseSidecarText, sidecarNameFor, type SidecarResult } from '../lib/sidecar.ts';
 
 export const MAX_SIDECAR_BYTES = 1_048_576;
 

@@ -1,14 +1,18 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { StrictMode } from 'react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { App } from './App';
+import { navigate } from './components/navigation';
 
 beforeEach(() => {
   history.replaceState(null, '', '/');
+  // The Library asks for its listing; left unanswered, it stays loading.
+  vi.stubGlobal('fetch', () => new Promise<Response>(() => {}));
 });
 
 afterEach(() => {
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
 
 function renderApp() {
@@ -205,7 +209,17 @@ test('issue 2 AC7: unmounting removes the address listeners', () => {
   expect(new Set(listeners.map(([type]) => type))).toEqual(
     new Set(['popstate', 'offtab:navigate']),
   );
-  expect(watched(removed.mock.calls)).toEqual(listeners.map(([type, fn]) => [type, fn]));
+  // Each added listener is removed once. The view and the app both listen, and React does not
+  // promise to clean them up in the order it set them up.
+  const ids = new Map<unknown, number>();
+  const tally = (calls: unknown[][]) =>
+    calls
+      .map(([type, fn]) => {
+        if (!ids.has(fn)) ids.set(fn, ids.size);
+        return `${String(type)} ${ids.get(fn)}`;
+      })
+      .sort();
+  expect(tally(watched(removed.mock.calls))).toEqual(tally(listeners));
 });
 
 test.each(['/practice', '/review', '/nope'])(
@@ -310,4 +324,140 @@ test('issue 2 AC12: a view change with nothing focused also focuses the new head
   fireEvent.popState(window);
 
   expect(document.activeElement).toBe(viewHeading('Review'));
+});
+
+const hrefs = () => navLinks().map((link) => link.getAttribute('href'));
+const go = (to: string, options?: { replace?: boolean }) => act(() => navigate(to, options));
+const address = () => `${location.pathname}${location.search}`;
+
+test('issue 4 AC17: the Library nav link returns to the last folder shown', () => {
+  renderAt('/library?folder=Blues/Slow');
+  expect(navLink('Library').getAttribute('href')).toBe('/library?folder=Blues/Slow');
+
+  fireEvent.click(navLink('Review'));
+  expect(navLink('Library').getAttribute('href')).toBe('/library?folder=Blues/Slow');
+  fireEvent.click(navLink('Library'));
+
+  expect(address()).toBe('/library?folder=Blues/Slow');
+  expect(navLink('Library').getAttribute('aria-current')).toBe('page');
+});
+
+test('issue 4 AC17: going to the root is remembered too', () => {
+  renderAt('/library?folder=Blues');
+
+  go('/library');
+  fireEvent.click(navLink('Review'));
+
+  expect(navLink('Library').getAttribute('href')).toBe('/library');
+});
+
+test('issue 4 AC18: the Practice nav link returns to the last track', () => {
+  renderAt('/practice?track=a/b%20%26%20c.mp3');
+  const wanted = '/practice?track=a/b%20%26%20c.mp3';
+  expect(navLink('Practice').getAttribute('href')).toBe(wanted);
+
+  fireEvent.click(navLink('Review'));
+  fireEvent.click(navLink('Practice'));
+  expect(address()).toBe(wanted);
+
+  // A Practice address that names no track does not forget the last one.
+  go('/practice');
+  go('/practice?track=');
+  expect(navLink('Practice').getAttribute('href')).toBe(wanted);
+});
+
+test('issue 4 AC17: the logo goes to the Library root', () => {
+  renderAt('/library?folder=Blues');
+  fireEvent.click(navLink('Review'));
+  const brand = screen.getByRole('link', { name: 'OffTab' });
+  expect(brand.getAttribute('href')).toBe('/library');
+
+  fireEvent.click(brand);
+
+  expect(address()).toBe('/library');
+  expect(hrefs()).toEqual(['/library', '/practice', '/review']);
+});
+
+test('issue 4 AC7: Back and Forward move between two folders', async () => {
+  renderAt('/library?folder=a');
+  go('/library?folder=b');
+
+  history.back();
+  await waitFor(() => {
+    expect(address()).toBe('/library?folder=a');
+    expect(navLink('Library').getAttribute('href')).toBe('/library?folder=a');
+  });
+  history.forward();
+  await waitFor(() => expect(navLink('Library').getAttribute('href')).toBe('/library?folder=b'));
+});
+
+test('issue 4 AC7: navigate adds an entry only for a different address', () => {
+  renderAt('/library?folder=a%20b');
+  const length = history.length;
+
+  // The same folder, however it is written.
+  go('/library?folder=a+b');
+  go('/library?folder=a%20b');
+  expect(history.length).toBe(length);
+  expect(address()).toBe('/library?folder=a%20b');
+
+  // Only a trailing slash differs: replaced.
+  go('/library/?folder=a+b');
+  expect(history.length).toBe(length);
+  expect(location.pathname).toBe('/library/');
+
+  // Positive control: another folder is a new entry, unless replacing was asked for.
+  go('/library?folder=c', { replace: true });
+  expect(history.length).toBe(length);
+  expect(address()).toBe('/library?folder=c');
+  go('/library?folder=d');
+  expect(history.length).toBe(length + 1);
+});
+
+test('issue 4 AC7: a change of folder alone moves dropped focus to the heading', () => {
+  renderAt('/library');
+  expect(document.activeElement).toBe(document.body);
+
+  go('/library?folder=a');
+  expect(document.activeElement).toBe(viewHeading('Library'));
+
+  // The same folder written another way is not a change.
+  viewHeading('Library').blur();
+  go('/library/?folder=a');
+  expect(document.activeElement).toBe(document.body);
+});
+
+test('issue 4 AC5: focus moves to the heading when a folder link removes itself', async () => {
+  vi.stubGlobal('fetch', async (url: string) => {
+    const folder = new URL(url, 'http://localhost').searchParams.get('folder') ?? '';
+    const folders = folder === '' ? ['Blues'] : [];
+    return Response.json({ status: 'ok', root: 'tracks', folder, folders, files: [] });
+  });
+  renderAt('/library');
+
+  activate(await screen.findByRole('link', { name: 'Blues' }));
+
+  expect(document.activeElement).toBe(viewHeading('Library'));
+  await screen.findByText(/No tracks here yet/);
+});
+
+test('issue 4 AC18: a reloaded Practice address shows its track', async () => {
+  vi.stubGlobal('fetch', async () =>
+    Response.json({
+      status: 'ok',
+      root: 'tracks',
+      folder: '',
+      folders: [],
+      files: [
+        { name: 'song.mp3', size: 1 },
+        { name: 'song.json', size: 60, text: '{"key":{"tonic":"D","mode":"minor"},"tempo":61}' },
+      ],
+    }),
+  );
+
+  // A reload starts the app afresh at this address.
+  renderAt('/practice?track=song.mp3');
+
+  expect(await screen.findByText('61 BPM')).not.toBeNull();
+  expect(screen.queryByText('D minor')).not.toBeNull();
 });

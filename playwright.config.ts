@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { TRACK_DIR } from './e2e/trackDir';
 
 // Not the Vite defaults (5173, 4173), so a running server does not break the e2e run. Both commands
 // also pass --bypass-lock: Vite otherwise refuses a second dev or preview process for this project.
@@ -7,6 +8,7 @@ const builtUrl = 'http://127.0.0.1:4174';
 
 export default defineConfig({
   testDir: 'e2e',
+  globalSetup: './e2e/global-setup.ts',
   forbidOnly: !!process.env.CI,
   // channel 'chromium' is the full browser: the default headless shell never requests the favicon,
   // so it would miss that console error, which Chrome and Edge show.
@@ -27,7 +29,9 @@ export default defineConfig({
     {
       command: 'npm run dev -- --host 127.0.0.1 --port 5174 --strictPort --bypass-lock',
       url: devUrl,
-      reuseExistingServer: !process.env.CI,
+      // Never reused: a server already on the port could be serving the user's tracks/.
+      reuseExistingServer: false,
+      env: { OFFTAB_TRACKS_DIR: TRACK_DIR },
     },
     {
       // Never reused: a server already on the port could be serving a stale build.
@@ -35,6 +39,7 @@ export default defineConfig({
         'npm run build && npx vite preview --host 127.0.0.1 --port 4174 --strictPort --bypass-lock',
       url: builtUrl,
       reuseExistingServer: false,
+      env: { OFFTAB_TRACKS_DIR: TRACK_DIR },
     },
   ],
 });

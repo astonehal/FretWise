@@ -55,6 +55,30 @@ export function NotFoundIcon() {
   );
 }
 
+export function FolderIcon() {
+  return (
+    <Icon>
+      <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+    </Icon>
+  );
+}
+
+export function UpIcon() {
+  return (
+    <Icon>
+      <path d="M12 20V5M5 12l7-7 7 7" />
+    </Icon>
+  );
+}
+
+export function RootIcon() {
+  return (
+    <Icon>
+      <path d="M3 11l9-7 9 7M6 10v10h12V10" />
+    </Icon>
+  );
+}
+
 export function BrandMark() {
   return (
     <svg className="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
