@@ -1,8 +1,9 @@
 # OffTab
 
 A guitar improvisation practice app: play along to backing tracks with an interactive fretboard,
-record takes, and later get fit and "catchiness" feedback. It is at an early stage: the app has
-Library, Practice and Review views that are still empty.
+record takes, and later get fit and "catchiness" feedback. It is at an early stage: the Library view
+lists your backing tracks, the Practice view shows a track's name, key and tempo without playing it
+yet, and the Review view is still empty.
 
 ## Requirements
 
@@ -29,6 +30,21 @@ npm run dev
 
 Open the local URL that is printed, normally <http://localhost:5173/>. Press Ctrl+C to stop.
 
+## Add your backing tracks
+
+Create a folder named `tracks` in the repository root and put your audio files in it: `.mp3`,
+`.wav`, `.flac`, `.ogg`, `.opus`, `.m4a` or `.aac`. You can sort them into subfolders, which the
+Library view lets you browse. After adding, changing or removing files, refresh the page.
+
+- The folder is read by the app's own server, so this works with `npm run dev` and with the preview
+  server of a build (`npm run build`, then `npx vite preview`). Hosting `dist/` any other way shows
+  no tracks.
+- Shortcuts inside `tracks` (symlinks and junctions) are skipped, so nothing outside the folder is
+  read. `tracks` itself may be a junction or symlink to your music folder.
+- Files and folders whose names start with `.` are not shown.
+- Nothing is sent anywhere else. Running a server with `--host` would let other devices on your
+  network read the track list.
+
 ## Commands
 
 | Command                | What it does                                              |
@@ -45,7 +61,8 @@ Open the local URL that is printed, normally <http://localhost:5173/>. Press Ctr
 ## Backing track metadata
 
 Each backing track has a JSON file beside it that states its key, tempo and, optionally, chord
-changes. The app does not load tracks yet. See [the sidecar format](docs/sidecar-format.md).
+changes. A track without a valid one is listed with the reason and cannot be opened. See
+[the sidecar format](docs/sidecar-format.md).
 
 ## Audio files
 
